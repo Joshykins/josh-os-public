@@ -1,0 +1,6 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="updates" android:shortcutShortLabel="@string/updates">
+        <intent android:action="os.josh.phone.UPDATES"
+            android:targetPackage="os.josh.phone" android:targetClass="os.josh.phone.MainActivity" />
+    </shortcut>
+</shortcuts>

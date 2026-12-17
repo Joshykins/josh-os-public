@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>josh-os</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #08090a;
+        color: #f7f7f5;
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        -webkit-app-region: drag;
+      }
+      main {
+        text-align: center;
+        padding: 32px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      button {
+        -webkit-app-region: no-drag;
+        font: inherit;
+        color: #08090a;
+        font-weight: 650;
+        background: linear-gradient(110deg, #48e5ac, #39cef2 52%, #6695ff);
+        border: 0;
+        border-radius: 10px;
+        padding: 8px 18px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Can't reach Josh OS right now.</p>
+      <button id="again">Try again</button>
+    </main>
+    <script>
+      const to = new URLSearchParams(location.search).get("to");
+      const go = () => to && location.replace(to);
+      document.getElementById("again").addEventListener("click", go);
+      window.addEventListener("online", go);
+      setInterval(() => navigator.onLine && go(), 15000);
+    </script>
+  </body>
+</html>

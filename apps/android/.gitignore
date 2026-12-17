@@ -1,0 +1,11 @@
+# Build output and anything machine-specific or secret never goes in git.
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+.idea/
+*.iml
+.kotlin/

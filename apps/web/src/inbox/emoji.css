@@ -1,0 +1,122 @@
+@import "@exis9/jdecked-twemoji/twemoji.css";
+
+.ib-compose textarea, .ib-line, .ib-bubble, .ib-picker {
+  font-family: "Geist Variable", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Jdecked Twemoji", system-ui, sans-serif;
+}
+.ib-emoji[aria-expanded="true"] {
+  background: var(--wash-2);
+}
+.ib-picker {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  width: min(344px, calc(100vw - 16px));
+  height: 370px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  box-shadow: var(--shade), inset 0 1px 0 var(--light);
+  color: var(--ink);
+}
+.ib-emoji-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 550;
+}
+.ib-emoji-row label, .ib-emoji-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 8px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+}
+.ib-emoji-row label:has(input) {
+  flex: 1;
+  background: var(--field);
+  border: 1px solid var(--edge);
+}
+.ib-emoji-row label:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ib-emoji-row input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  font-weight: 400;
+  color: var(--ink);
+}
+.ib-emoji-row select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.ib-emoji-row label:has(select) svg { transform: rotate(90deg); }
+.ib-emoji-row label:last-child { margin-left: auto; font-size: 20px; }
+.ib-emoji-row > span { padding-left: 9px; }
+.ib-emoji-grid {
+  display: grid;
+  grid-auto-rows: 44px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 44px;
+}
+.ib-emoji-grid button {
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+}
+.ib-emoji-grid button:focus-visible { outline-offset: -2px; }
+.ib-emoji-grid p {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-3);
+  align-self: center;
+}
+@media (hover: hover) {
+  .ib-picker button:hover, .ib-emoji-row label:has(select):hover {
+    background: var(--wash-2);
+    color: var(--ink);
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .ib-emoji-row input, .ib-emoji-row select { font-size: 16px; }
+  .ib-compose:has(.ib-emoji) { column-gap: 3px; }
+  .ib-compose:has(.ib-emoji) .ib-attach { width: 44px; height: 44px; }
+}
+
+/* Keep a whole run of emoji legible, even on narrow phones. */
+.ib-bubble[data-emoji-count], .ib-emoji-grid button, .gm-react, .ib-reactions {
+  font-family: "Apple Color Emoji", "Noto Color Emoji", "Jdecked Twemoji", "Segoe UI Emoji", sans-serif;
+}
+.ib-bubble-row .ib-bubble[data-emoji-count] {
+  background: transparent;
+  font-size: clamp(26px, 8vw, 34px);
+  line-height: 1.18;
+  padding: 3px 5px;
+  letter-spacing: .035em;
+  white-space: normal;
+}
+.ib-bubble-row .ib-bubble[data-emoji-count="1"] { font-size: 68px; }
+.ib-bubble-row .ib-bubble[data-emoji-count="2"] { font-size: 55px; }
+.ib-bubble-row .ib-bubble[data-emoji-count="3"] { font-size: clamp(38px, 12vw, 50px); }
+.ib-bubble-row .ib-bubble[data-emoji-count="4"] { font-size: clamp(32px, 11vw, 46px); }
+.ib-bubble[data-emoji-count] + .ib-react-action { align-self: center; }

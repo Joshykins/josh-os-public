@@ -1,0 +1,17 @@
+{
+  "name": "josh-os",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "phone": "node scripts/phone.mjs",
+    "build": "pnpm --filter @josh-os/web build && pnpm --filter @josh-os/server build",
+    "start": "JOSH_OS_WEB=apps/web/dist node apps/server/dist/index.js",
+    "test": "node --test apps/beeper/match.test.mjs scripts/phone-release.test.mjs && pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

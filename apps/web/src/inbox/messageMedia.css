@@ -1,0 +1,96 @@
+.ib-media, .ib-media-open {
+  display: block;
+  width: min(320px, 60vw);
+  max-width: 100%;
+  margin: 3px 0;
+}
+.ib-media-open {
+  cursor: zoom-in;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+}
+.ib-media .ib-picture, .ib-media video {
+  display: block;
+  width: 100%;
+  height: min(240px, 45vw);
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 12%);
+}
+.ib-media audio { width: 100%; display: block; }
+.ib-media-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  height: min(240px, 45vw);
+  background: rgb(0 0 0 / 12%);
+  border-radius: 12px;
+}
+.ib-media.audio .ib-media-status { height: 54px; }
+.ib-media-viewer {
+  padding: 0;
+  margin: auto;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+.ib-media-viewer::backdrop { background: rgb(0 0 0 / 86%); }
+.ib-media-viewer img { display: block; max-width: 94vw; max-height: 90dvh; object-fit: contain; }
+.ib-media-viewer button {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  background: #222d;
+  color: white;
+  cursor: pointer;
+}
+
+.ib-text-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ib-bubble:has(> .ib-card:only-child) { padding: 0; overflow: hidden; }
+.ib-card {
+  display: block;
+  width: min(320px, 65vw);
+  max-width: 100%;
+  white-space: normal;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: var(--ink);
+  border-radius: inherit;
+  overflow: hidden;
+  text-decoration: none;
+}
+.ib-text-link ~ .ib-card { border-radius: 12px; margin-top: 7px; }
+.ib-card-cover { position: relative; display: grid; place-items: center; }
+.ib-card-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ib-card-play {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding-left: 3px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #000a;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.ib-card-copy { display: grid; gap: 6px; padding: 12px 15px; }
+.ib-card-copy > :is(strong, span) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.ib-card-copy > span { -webkit-line-clamp: 4; font-size: .91em; color: var(--ink-2); }
+.ib-card-copy a { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12px; }
+.ib-card-copy a:hover { color: var(--accent); text-decoration: underline; }

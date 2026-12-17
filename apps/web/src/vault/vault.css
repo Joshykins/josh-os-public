@@ -1,0 +1,142 @@
+.vault {
+  max-width: 1120px;
+  min-height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.vault h1, .vault h2, .vault h3, .vault strong { color: var(--ink); font-weight: 590; letter-spacing: -.035em }
+.vault h1 { font-size: 34px; letter-spacing: -.05em }
+.vault h2 { font-size: 21px; overflow-wrap: anywhere }
+.vault h3 { font-size: 17px }
+.vault-gate { margin: auto; width: min(100%, 422px); padding: 18px 0 }
+.vault-card { padding: clamp(21px, 5vw, 34px); text-align: center }
+.vault-card h1 { font-size: 26px; margin-bottom: 7px }
+.vault-card .vault-link { display: block; margin: 18px auto 0 }
+.vault-emblem {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  color: var(--accent-ink);
+  background: var(--signal);
+  box-shadow: inset 0 2px #ffffff70, 0 8px 30px #39cef21c;
+}
+.vault form { text-align: left }
+.vault fieldset { min-width: 0 }
+.vault fieldset label { display: block; margin: 15px 0 0; font-size: 13px; font-weight: 540 }
+.vault :is(input:not([type=file]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--field);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 430;
+}
+.vault textarea { resize: vertical }
+.vault #vault-secret, .vault code { font-family: var(--mono); overflow-wrap: anywhere }
+.vault-link { font-weight: 550; color: var(--accent); cursor: pointer; font-size: 13px }
+.vault-link:hover { text-decoration: underline }
+.vault-link:focus-within { outline: 2px solid var(--accent) }
+.vault-code, .vault-detail > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--field);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.vault-code { margin-top: 20px; flex-wrap: nowrap; text-align: left }
+.vault-head, .vault-line, .vault-tools, .vault-dialog footer { display: flex; gap: 10px; align-items: center }
+.vault-head { margin-bottom: 22px; flex-wrap: wrap }
+.vault-head h1, .vault-line h2, .vault fieldset .vault-line label, .vault-danger { margin-right: auto }
+.vault-head .btn:not(.btn-primary), .vault-line .btn { border: 1px solid var(--edge); background: var(--surface) }
+.vault .btn:not(.btn-primary, .vault-delete):hover, .vault-side button:hover, .vault-copy:hover { background: var(--wash-2) }
+.vault-grid { display: grid; grid-template-columns: minmax(190px, 22%) minmax(0,1fr); gap: 24px }
+.vault-side button, .vault-side h2 { display: flex; align-items: center; gap: 9px; border-radius: 8px }
+.vault-side > button, .vault-side section > button { padding: 8px 10px; width: 100%; text-align: left; font-weight: 490 }
+.vault-side button > span:first-child { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.vault-side button[aria-pressed=true] { background: var(--wash-2); color: var(--ink) }
+.vault-side .count, .vault-side h2 button { margin-left: auto }
+.vault-side h2 button, .vault-copy { flex: none; padding: 8px; border-radius: 8px }
+.vault-side h2 { padding: 0 4px 0 11px; margin: 17px 0 4px; font: 580 12px var(--font-sans); color: var(--ink-3); letter-spacing: .02em; text-transform: uppercase }
+.vault-add { margin-top: 12px; color: var(--accent) }
+.vault-results { min-width: 0; min-height: 410px; align-self: start }
+.vault-results header { padding: 22px }
+.vault-results .hint { overflow-wrap: anywhere; margin-top: 2px }
+.vault-line .btn { flex: none; min-height: 34px; padding: 0 10px }
+.vault-tools { margin-top: 18px }
+.vault-tools label { position: relative; flex: 1; min-width: 0 }
+.vault-tools label svg { position: absolute; top: 12px; left: 12px; color: var(--ink-3) }
+.vault .vault-tools input { padding-left: 39px; margin: 0 }
+.vault .vault-tools select { width: auto; max-width: 44%; margin: 0 }
+.vault-row { display: flex; align-items: center; padding: 0 15px 0 22px; gap: 6px; border-top: 1px solid var(--edge) }
+.vault-row:hover { background: var(--wash) }
+.vault-row > button:first-child { flex: 1; display: flex; align-items: center; gap: 12px; text-align: left; padding: 16px 0; min-width: 0 }
+.vault-row strong, .vault-row small, .vault-row span { display: block; overflow-wrap: anywhere }
+.vault-row strong { font-size: 15px; letter-spacing: -.02em }
+.vault-row small, .vault-location { font-size: 12px; color: var(--ink-3) }
+.vault-location { margin-left: auto; max-width: 48%; text-align: right }
+.vault-location i { margin-right: 6px }
+.vault-type { padding: 10px; border-radius: 11px; background: var(--wash); color: var(--accent) }
+.vault-copy { position: relative; color: var(--ink-2); margin-left: auto }
+.vault .vault-copy span { position: absolute; right: 0; bottom: 100%; border-radius: 6px; background: var(--ink); color: var(--ground); font-size: 12px; padding: 4px 8px; white-space: nowrap }
+.vault-empty { display: grid; justify-items: center; gap: 6px; margin: 58px 12px; color: var(--ink-3) }
+.vault-empty svg { margin-bottom: 8px; color: var(--accent) }
+.vault-dialog {
+  position: fixed;
+  margin: auto;
+  color: var(--ink-2);
+  padding: 24px;
+  width: min(540px, 96vw);
+  max-height: 92dvh;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.vault-dialog::backdrop { background: #04070bb5; backdrop-filter: blur(4px) }
+.vault-dialog > .vault-line button { font-size: 22px; padding: 0 8px }
+.vault-dialog .vault-line:has(label) { align-items: baseline }
+.vault-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.vault-dialog footer { margin-top: 24px; justify-content: end }
+.vault-danger { color: var(--danger); padding-inline: 5px }
+.vault-delete { background: var(--danger); color: var(--ground) }
+.vault-detail { margin-top: 16px }
+.vault-detail h3 { font-size: 13px; letter-spacing: 0 }
+@media (max-width: 760px) {
+  .vault-grid { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .vault-side, .vault-side section { display: flex; align-items: center; gap: 5px; white-space: nowrap }
+  .vault-side { overflow: auto; scrollbar-width: thin; padding-bottom: 6px }
+  .vault-side > button, .vault-side section > button { width: auto; flex: none; max-width: 205px; background: var(--surface) }
+  .vault-side h2, .vault-add { margin: 0 }
+  .vault-head { gap: 6px; margin-bottom: 12px }
+  .vault-head h1 { font-size: 25px }
+  .vault .btn:not(.btn-wide) { padding-inline: 10px; gap: 5px }
+  .vault-results header, .vault-dialog { padding: 16px }
+  .vault-results { min-height: 340px }
+  .vault-row { padding-inline: 14px 8px }
+  .vault-row > button:first-child { flex-wrap: wrap; gap: 4px }
+  .vault-row .vault-type { display: none }
+  .vault-location { width: 100%; max-width: none; text-align: left }
+  .vault-tools { flex-wrap: wrap }
+  .vault .vault-tools select { max-width: 100%; width: 100% }
+  .vault :is(input:not([type=file]), textarea, select) { font-size: 16px }
+  .vault-pair { gap: 8px }
+}
+@media (max-width: 410px) {
+  .vault-head .btn svg, .vault-dialog footer .btn svg { display: none }
+  .vault-dialog footer { gap: 3px }
+  .vault .btn:not(.btn-wide) { padding-inline: 7px }
+}

@@ -1,0 +1,301 @@
+.gm-bar,
+.gm-tools,
+.gm-review,
+.gm-new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gm-bar,
+.gm-review {
+  justify-content: space-between;
+}
+.gm-bar,
+.gm-tools {
+  flex-wrap: wrap;
+}
+.gm-bar {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.gm-bar h2 {
+  font-weight: 650;
+}
+.gm-bar .ib-convo-name {
+  flex-basis: 145px;
+}
+.gm-bar p,
+.gm-thread .ib-convo-name p,
+.gm-thread .ib-meta,
+.gm-error,
+.gm-media {
+  overflow-wrap: anywhere;
+}
+.gm-bar .gm-note,
+.gm-tools .gm-note {
+  flex-basis: 100%;
+}
+.gm-online {
+  color: var(--good);
+}
+.gm-note,
+.gm-error,
+.gm-media,
+.gm-tools {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.gm-error {
+  color: var(--warn);
+}
+.gm-list > .gm-error,
+.gm-thread > .gm-error {
+  padding: 10px 14px;
+}
+.gm-manage,
+.gm-start {
+  padding: 14px 0 4px;
+}
+.gm-start .ib-recipient {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.gm-manage {
+  text-align: center;
+  border-top: 1px solid var(--edge);
+}
+.gm-manage summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.gm-manage .ib-quiet { display: inline-flex; align-items: center; margin: 10px 4px 0; }
+.gm-new {
+  padding: 6px 2px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.gm-new:hover,
+.gm-media a:hover {
+  color: var(--ink);
+}
+.gm-tools .ib-quiet[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+}
+.gm-list .gm-tools {
+  padding: 3px 0 9px;
+}
+.gm-pair {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 54ch;
+  margin: auto;
+  line-height: 1.5;
+  padding: 30px 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.gm-pair button, .gm-bar a {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.gm-bar a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+.gm-list button:disabled,
+.gm-thread button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gm-thread .ib-convo-body { overflow-anchor: none; }
+.gm-thread .ib-compose {
+  padding-left: 5px;
+}
+.gm-thread .ib-confirm-send span { overflow-wrap: anywhere; }
+.gm-thread.gm-drag {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.gm-author {
+  font-weight: 600;
+  margin: 3px 6px;
+  font-size: 12px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.gm-thread .ib-meta {
+  flex-wrap: wrap;
+  margin: 0 2px 4px;
+}
+.gm-add,
+.gm-more,
+.gm-react {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.gm-more {
+  height: 30px;
+}
+.gm-react {
+  font-size: 25px;
+  border-radius: 50%;
+  line-height: 1;
+}
+.gm-react-tray {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shade);
+}
+.gm-react-tray :is(.gm-react, .ib-emoji) { flex: 1; min-width: 0; }
+.gm-react-tray .ib-emoji { color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .gm-react, .ib-emoji-grid button { transition: transform 155ms var(--spring); }
+  .gm-react:is(:hover, :focus-visible), .ib-emoji-grid button:hover { transform: translateY(-3px) scale(1.2); }
+  .gm-react:active, .ib-emoji-grid button:active { transform: scale(.93); }
+}
+.gm-react:hover,
+.gm-more:hover,
+.gm-more[aria-expanded="true"],
+.gm-add:hover,
+.gm-add[aria-expanded="true"] {
+  background: var(--wash-2);
+  color: var(--accent);
+}
+.gm-reactions {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 3px 7px;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.gm-actions {
+  gap: 6px;
+  margin-block: 5px 8px;
+}
+.ib-said.out .gm-actions {
+  justify-content: end;
+}
+.gm-quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: 13px;
+  border-left: 2px solid var(--accent);
+  background: rgb(var(--glass-rgb) / 0.28);
+  padding: 5px 9px;
+  border-radius: 4px 8px 8px 4px;
+  margin: 2px 0 5px;
+  color: var(--ink-2);
+}
+.gm-review > button {
+  flex: none;
+}
+.gm-picker {
+  position: relative;
+  overflow: hidden;
+}
+.gm-picker:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.gm-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.gm-media {
+  min-width: 0;
+  padding: 3px 0;
+  white-space: normal;
+}
+.gm-media :is(img, video, audio) {
+  max-width: 100%;
+  max-height: 38dvh;
+  border-radius: 12px;
+  margin: 0 0 4px;
+}
+.gm-review .gm-media :is(img, video) {
+  max-height: 16dvh;
+}
+.gm-media a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .gm-add, .gm-react, .gm-more {
+    width: 44px;
+    height: 44px;
+  }
+  .gm-thread .ib-quiet, .gm-list .ib-quiet, .gm-new {
+    min-height: 44px;
+  }
+  .gm-thread .ib-convo-head {
+    gap: 4px;
+    padding-right: 8px;
+  }
+}
+
+.gm-visual {
+  position: relative;
+  width: min(304px, 62vw);
+  max-width: 100%;
+  padding: 0;
+  margin-top: 5px;
+}
+.ib-bubble.ib-visual:has(.gm-visual) { background: transparent; padding: 0; }
+.ib-visual .gm-visual { margin: 0; }
+.gm-visual :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 18px;
+}
+.gm-visual a {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  background: #000a;
+  opacity: 0;
+  pointer-events: none;
+}
+.ib-bubble[aria-expanded="true"] .gm-visual a,
+.gm-visual:focus-within a { opacity: 1; pointer-events: auto; }
+@media (hover: hover) {
+  .gm-visual:hover a { opacity: 1; pointer-events: auto; }
+}

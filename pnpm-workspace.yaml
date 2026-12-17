@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  # The desktop app is built on its own with npm (see apps/desktop/README.md).
+  - "!apps/desktop"
+
+onlyBuiltDependencies:
+  - esbuild

@@ -1,0 +1,155 @@
+/* The scope also colors editor controls portaled outside the app. */
+:root:has(.app[data-workspace="personal"]) {
+  --signal: #48e5ac;
+  --accent: #55e6b6;
+}
+:root:has(.app[data-workspace="work"]) {
+  --signal: #ffb51f;
+  --accent: #ffc34d;
+}
+:root:has(.app[data-workspace="studio"]) {
+  --signal: #ff5a24;
+  --accent: #ff8159;
+}
+:root[data-theme="light"]:has(.app[data-workspace="personal"]) { --accent: #087354 }
+:root[data-theme="light"]:has(.app[data-workspace="work"]) { --accent: #905300 }
+:root[data-theme="light"]:has(.app[data-workspace="studio"]) { --accent: #ab320b }
+.app[data-workspace]:not([data-workspace="all"]) .j-accent { fill: var(--signal) }
+
+.workspace-switch {
+  position: relative;
+  z-index: 60;
+  font-size: 13px;
+  font-weight: 540;
+}
+.ws-trigger, .ws-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.ws-trigger {
+  height: 40px;
+  padding-inline: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  transition: background .15s, border-color .15s;
+}
+.ws-trigger:hover, .ws-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--edge));
+}
+.ws-arrow { color: var(--ink-3); transform: rotate(90deg); transition: transform .16s var(--ease) }
+[aria-expanded="true"] .ws-arrow { transform: rotate(-90deg) }
+.ws-menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 224px;
+  max-height: calc(100dvh - 90px - env(safe-area-inset-top));
+  overflow: auto;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: 0 12px 36px #0003, 0 3px 8px #0002, inset 0 1px var(--light);
+  animation: rise .14s var(--ease);
+}
+.ws-option {
+  position: relative;
+  width: 100%;
+  padding: 8px 10px 8px 8px;
+  border-radius: 9px;
+  font-size: 14px;
+  outline-offset: -2px;
+}
+.ws-option + .ws-option { margin-top: 2px }
+.ws-option.ws-all { margin-bottom: 11px }
+.ws-option.ws-all::after {
+  content: "";
+  position: absolute;
+  inset: auto 7px -6px;
+  height: 1px;
+  background: var(--edge);
+}
+.ws-option[aria-checked="true"] { background: color-mix(in srgb, var(--ws-color) 12%, var(--surface)) }
+.ws-option:hover { background: var(--wash-2) }
+.ws-option > svg { margin-left: auto; color: var(--ws-color) }
+.ws-all { --ws-color: light-dark(#04698b, #61d7ff) }
+.ws-personal { --ws-color: light-dark(#087354, #55e6b6) }
+.ws-studio { --ws-color: light-dark(#b33a10, #ff8159) }
+.ws-work { --ws-color: light-dark(#905300, #ffc34d) }
+.ws-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--ws-color);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 13%, transparent);
+}
+.ws-mark.ws-studio { background: #121314; overflow: hidden }
+.workspace-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ws-color) }
+.tree-row .workspace-dot { margin-inline: 6px }
+
+@media (max-width: 480px) {
+  .ws-trigger { padding-inline: 6px 8px; gap: 6px; font-size: 12px }
+  .ws-menu { position: fixed; right: max(12px, env(safe-area-inset-right)); top: calc(55px + env(safe-area-inset-top)) }
+  .ws-option { min-height: 46px }
+}
+
+/* Put the texture behind the panes, keeping text on solid surfaces. */
+.app[data-workspace="personal"] .stage {
+  background: radial-gradient(ellipse at 12% 0%, #2bd49524, transparent 64%), radial-gradient(ellipse at 90% 92%, #17cfb717, transparent 68%);
+}
+.app[data-workspace="work"] .stage {
+  background: radial-gradient(ellipse at 88% 0%, #ffb51f2b, transparent 69%), radial-gradient(ellipse at 0 100%, #f9981614, transparent 65%);
+}
+.app[data-workspace]:not([data-workspace="all"]) .stage {
+  isolation: isolate;
+  position: relative;
+}
+.app[data-workspace]:not([data-workspace="all"]) .stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.app[data-workspace="personal"] .stage::before {
+  background: var(--accent);
+  mask: url(/contours.svg) center / cover;
+  opacity: .2;
+}
+.app[data-workspace="work"] .stage::before {
+  background: linear-gradient(var(--accent) 1px, transparent 1px) center / 36px 36px,
+              linear-gradient(90deg, var(--accent) 1px, transparent 1px) center / 36px 36px;
+  opacity: .09;
+}
+.app[data-workspace="studio"] .stage {
+  --veil: light-dark(#faf5efdb, #07090a42);
+  background: linear-gradient(var(--veil), var(--veil)),
+              var(--terrain) center / 100% 100% no-repeat, var(--ground);
+}
+.app[data-workspace="studio"][data-section="notes"] .stage::before {
+  height: clamp(170px, 33vh, 320px);
+  background: var(--terrain) center 41% / 100% auto no-repeat, #0b0d0f;
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+.app[data-workspace="studio"] .vault-side {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  padding: 8px;
+  border-radius: var(--radius);
+  align-self: start;
+}
+@media (max-width: 760px) {
+  .app .stage:has(.notes.drawer) { z-index: 61 }
+  .app[data-workspace="studio"][data-section="notes"] .stage::before {
+    height: 135px;
+    background-position: center 50%;
+  }
+}
