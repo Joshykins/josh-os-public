@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Match the web app before the first frame. -->
-    <color name="night">#08090A</color>
+    <color name="night">#101818</color>
+    <color name="seal">#BC4832</color>
 
     <!-- Dark, no title bar, and the page runs under the status and navigation bars. -->
-    <style name="Theme.JoshOs" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Kaizen" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#E1B969</item>
         <item name="android:windowBackground">@color/night</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

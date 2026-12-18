@@ -1,4 +1,4 @@
-import type { TextThread } from "@josh-os/core";
+import type { TextThread } from "@kaizen/core";
 import { ChatIcon } from "../ui/icons";
 import { textsPath } from "./actions";
 import { rcsRoute, type AddressBook } from "./contacts";

@@ -40,7 +40,7 @@ class GoogleMessages(private val parts: Parts) {
         check(!paired() && parts.pairing.token() != null)
         val (client, code) = try {
             HostedMessages.new(address) to HostedMessages.code(input)
-        } catch (_: Exception) { return "Enter the HTTPS address and the 16-character Josh OS code." }
+        } catch (_: Exception) { return "Enter the HTTPS address and the 16-character Kaizen code." }
         val encrypted = client.locked()
         val response = client.call("pair", JSONObject().put("code", code))
         return when (response.getString("state")) {

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { collectReachableNotes, renderFlatMarkdown, renderNoteMarkdown } from "@josh-os/core";
+import { collectReachableNotes, renderFlatMarkdown, renderNoteMarkdown } from "@kaizen/core";
 import type { LibraryView } from "./library";
 
 // Shareable notes. /note/<id>.md serves one note's raw Markdown, so a link

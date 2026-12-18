@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Focus, Task } from "@josh-os/core";
+import type { Focus, Task } from "@kaizen/core";
 import { clearedToday, indexTasks, liveFocuses, progressOf, sectionOf, sectionsOf, stepsOf } from "./model";
 
 function task(id: string, extra: Partial<Task> = {}): Task {

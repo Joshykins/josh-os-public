@@ -15,10 +15,10 @@ if (live && !liveUrl) {
 }
 
 const jobs = live
-  ? [{ name: "web", color: 36, args: ["--filter", "@josh-os/web", "dev"], env: { JOSH_OS_REMOTE: liveUrl } }]
+  ? [{ name: "web", color: 36, args: ["--filter", "@kaizen/web", "dev"], env: { JOSH_OS_REMOTE: liveUrl } }]
   : [
-      { name: "server", color: 35, args: ["--filter", "@josh-os/server", "dev"], env: {} },
-      { name: "web", color: 36, args: ["--filter", "@josh-os/web", "dev"], env: {} },
+      { name: "server", color: 35, args: ["--filter", "@kaizen/server", "dev"], env: {} },
+      { name: "web", color: 36, args: ["--filter", "@kaizen/web", "dev"], env: {} },
     ];
 
 const children = jobs.map((job) => {
@@ -56,4 +56,4 @@ function stop(code = 0) {
 process.on("SIGINT", () => stop(0));
 process.on("SIGTERM", () => stop(0));
 
-console.log(live ? `josh-os dev against ${liveUrl} — http://localhost:4401` : "josh-os dev — http://localhost:4401");
+console.log(live ? `Kaizen dev against ${liveUrl} — http://localhost:4401` : "Kaizen dev — http://localhost:4401");

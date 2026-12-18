@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { newId } from "@josh-os/core";
-import { FILE_HREF, fileKind, filePath, type FileKind, type StoredFile } from "@josh-os/core";
+import { newId } from "@kaizen/core";
+import { FILE_HREF, fileKind, filePath, type FileKind, type StoredFile } from "@kaizen/core";
 
 /**
  * Files that go into notes — pictures, sound, video, documents — are stored

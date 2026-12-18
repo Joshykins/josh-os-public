@@ -1,4 +1,4 @@
-# Google Messages in Josh OS
+# Google Messages in Kaizen
 
 ## Hosted Texts on every device
 
@@ -7,14 +7,14 @@ is connected. No root, privileged APK or always-on desktop is required.
 The phone and private server must be online. The connector is unofficial.
 See the [feasibility report](rcs-feasibility.md) for evidence and limits.
 
-1. Deploy the matching Josh OS container with a private persistent volume.
+1. Deploy the matching Kaizen container with a private persistent volume.
    Follow the [private bridge guide](../apps/messages-bridge/README.md) to
    register the owner and connect Google Messages once, if needed. Use the
    hosted login already set up for the Pixel when available. Google sign-in
-   and emoji verification happen outside Josh OS. Never paste session data
-   into Josh OS, chat or environment variables.
+   and emoji verification happen outside Kaizen. Never paste session data
+   into Kaizen, chat or environment variables.
 2. Open **Inbox → Texts → Enable hosted Google Messages** in a signed-in
-   view. Review the privacy notice and select **Enable all chats in Josh OS**.
+   view. Review the privacy notice and select **Enable all chats in Kaizen**.
    This applies to all signed-in devices. An offline notice means the bridge
    cannot currently supply a connected login. Check the private service and
    the phone's Device pairing screen.
@@ -33,7 +33,7 @@ See the [feasibility report](rcs-feasibility.md) for evidence and limits.
    separate. During a connection outage, the lookup retries automatically.
    **Open Pixel conversation** and **Message settings → Pixel conversations**
    let you choose the phone's own route, which may use SMS or MMS.
-   **Disable hosted Google Messages** clears hosted access for all Josh OS
+   **Disable hosted Google Messages** clears hosted access for all Kaizen
    views. Other open views clear on their next status refresh. It leaves the
    bridge login and Pixel sync intact. To revoke Google access, remove the
    paired client from Google Messages and sign out of the bridge.
@@ -41,14 +41,14 @@ See the [feasibility report](rcs-feasibility.md) for evidence and limits.
 **Privacy.** The server receives unfiltered messages from Google before
 any login-code detection. Treat the host, its backups and every signed-in
 device as able to read and send private messages. Login-code filtering is
-best effort. Hosted chat data is served on demand, outside Josh OS inbox
+best effort. Hosted chat data is served on demand, outside Kaizen inbox
 storage, search indexing and AI hooks. Existing independent Pixel imports
 still follow the rules below.
 
 **Sending.** Check the service in the header. Send or desktop Enter submits
 the message immediately. Shift+Enter inserts a line break. On touch screens,
 use Send. A draft that switches from RCS to SMS/MMS asks for confirmation.
-The bridge rechecks the route and SIM before sending. Josh OS never retries
+The bridge rechecks the route and SIM before sending. Kaizen never retries
 a failed RCS send over SMS. Review Google Messages' own automatic resend setting.
 
 A new bubble appears immediately. Google Messages can accept a request before
@@ -81,8 +81,8 @@ the Google session and unfiltered messages. Use only a trusted private host.
 The Android app never asks for your Google password or browser session.
 Leave the private login JSON field in version 0.2.9 empty.
 
-Once the upstream account is connected, issue a one-time Josh OS code on
-the bridge. Long-press the Josh OS icon on the Pixel, open **Google Messages**
+Once the upstream account is connected, issue a one-time Kaizen code on
+the bridge. Long-press the Kaizen icon on the Pixel, open **Google Messages**
 and enter the bridge HTTPS address and that code. **Connect and sync** enables
 automatic discovery for saved direct RCS chats. The phone skips ambiguous
 numbers and chats explicitly switched back to SMS. A Google account has
@@ -98,7 +98,7 @@ to keep the draft. An RCS failure never triggers an automatic carrier send.
 Beeper can report matched reactions and receipts. Its
 [send API](https://developers.beeper.com/desktop-api-reference/typescript/resources/messages/)
 offers no RCS-only setting. Its [Google Messages guide](https://help.beeper.com/chat-networks/google-messages-getting-started-guide)
-describes SMS fallback. Josh OS does not use this API for sending texts.
+describes SMS fallback. Kaizen does not use this API for sending texts.
 
 ## Pair a computer
 
@@ -110,17 +110,17 @@ describes SMS fallback. Josh OS does not use this API for sending texts.
    You can revoke the connection in **Device pairing**.
    See [Google’s instructions](https://support.google.com/messages/answer/7611075).
 
-Google pairs the browser with the phone. Josh OS receives no authorization
+Google pairs the browser with the phone. Kaizen receives no authorization
 to read private Google Messages history or send through that pairing.
 The optional [Chrome companion](phone.md#reactions-and-receipts-from-paired-chrome)
-can match reactions and receipts against messages already in Josh OS.
+can match reactions and receipts against messages already in Kaizen.
 
 ## Existing experimental direct links
 
 The 0.2.10 development build removes the private login field. Google’s [published OAuth scopes](https://developers.google.com/identity/protocols/oauth2/scopes)
 do not include access to a personal Google Messages inbox. The unofficial
 [mautrix-gmessages](https://github.com/mautrix/gmessages) library requires a Google
-session for its account flow. Browser pairing cannot create that session in Josh OS.
+session for its account flow. Browser pairing cannot create that session in Kaizen.
 
 Existing on-device links continue to use the optional Go client. Both modes
 share conversation checks and RCS message handling. Only the on-device mode
@@ -149,7 +149,7 @@ requires linking the Go library into the Android app.
    The linked library is AGPL-3.0 licensed. Review its license and source distribution
    requirements before sharing a linked APK.
 
-3. Open Josh OS once, then long-press the launcher icon and choose
+3. Open Kaizen once, then long-press the launcher icon and choose
    **Google Messages** to manage existing selections or forget the link.
    **Automatically add saved RCS chats** opts into importing recent history for
    matching one-to-one conversations. The phone checks up to 400 recent chats
@@ -173,7 +173,7 @@ history on reconnect and roughly every five minutes while running. After a long
 outage use **Load earlier from phone** to retrieve messages outside that window. The server
 accepts a cursor for pages whose live messages travel separately through the outbox.
 Supported attachments are retrieved on demand up to 32 MiB. Synced messages are
-visible to Josh OS like other inbox content.
+visible to Kaizen like other inbox content.
 
 The phone skips shared SMS/MMS copies for selected numbers. Migration reconciles
 a unique matching record by device, number, direction, body and time within one
@@ -186,7 +186,7 @@ replies ask for approval because the app chooses the transport and may use SMS.
 - The address book carries an opaque selection ID for each enabled number.
   Approval includes that ID and the phone ID. The server queues a separate
   `sendRcs` command. The phone rechecks the current selection, saved number,
-  direct conversation and RCS-enabled SIM, and requests forced RCS. Josh OS
+  direct conversation and RCS-enabled SIM, and requests forced RCS. Kaizen
   never retries an RCS command as SMS. Review Google Messages' own automatic
   resend setting if SMS fallback is unacceptable.
 - **Sent** requires a completed outgoing RCS message with the matching transaction
@@ -199,12 +199,12 @@ replies ask for approval because the app chooses the transport and may use SMS.
   a temporary selection ID and expires automatically. Drafts stay local.
 - For a live test, compare recent history in both apps, including one message
   sent on the phone. Check an incoming message appears once. With a consenting
-  recipient, approve one test from Josh OS and verify the transport in Google
+  recipient, approve one test from Kaizen and verify the transport in Google
   Messages' message details. Check the same transaction appears only once after
   reconnecting. Verify an unselected number still shows SMS/MMS.
 - To revert a number, choose **Switch … back to SMS/MMS** on the setup screen.
   **Forget link on this phone** clears the local session and selections. Also
   remove the paired client in Google Messages under **Device pairing**.
-  Synced history remains in Josh OS. Direct attachments require an active link.
+  Synced history remains in Kaizen. Direct attachments require an active link.
   If the hosted bridge is unreachable, revoke the phone on the host too.
   Legacy on-device links still require the optional Go client. Selected numbers stay protected against a silent change to SMS.

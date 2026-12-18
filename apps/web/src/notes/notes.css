@@ -405,10 +405,8 @@ a.crumb:hover {
   resize: none;
   background: transparent;
   outline: none;
-  font-size: 40px;
-  font-weight: 610;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  font: 400 40px/1.15 var(--heading);
+  letter-spacing: -.025em;
   color: var(--ink);
 }
 .page-title::placeholder {

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { newId, type Change, type Inbox } from "@josh-os/core";
+import { newId, type Change, type Inbox } from "@kaizen/core";
 
 /**
  * What the phone is asked to do. There is no queue anyone fills by hand:
@@ -69,7 +69,7 @@ export function wantedCommands(inbox: readonly Inbox[], deviceId: string, now: n
         phoneKey: item.phoneKey,
         thread: item.thread,
         to: null,
-        title: [item.appName, item.sender].filter(Boolean).join(" · ") || item.title || "josh-os",
+        title: [item.appName, item.sender].filter(Boolean).join(" · ") || item.title || "Kaizen",
         text: item.summary || item.text || item.title,
       });
     }

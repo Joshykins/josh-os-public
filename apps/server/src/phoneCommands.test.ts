@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, expect, it } from "vitest";
-import { InboxSchema, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Inbox } from "@kaizen/core";
 import { PhoneCommands, REDELIVER_MS } from "./phoneCommands";
 
 const PHONE = "pixel-11-abc";

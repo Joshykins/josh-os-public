@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { WORKSPACES, workspaceIds, type Scope } from "@josh-os/core";
+import { WORKSPACES, workspaceIds, type Scope } from "@kaizen/core";
 import { CheckIcon, ChevronIcon, HomeIcon } from "./icons";
 import "./workspaces.css";
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { ThreadMessage } from "@josh-os/core";
+import type { ThreadMessage } from "@kaizen/core";
 import { MessageText } from "./MessageText";
 import { pictureUrl } from "./pictures";
 import "./messageMedia.css";

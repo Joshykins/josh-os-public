@@ -67,10 +67,10 @@ class MessagesSetup : Activity() {
 
     private fun show(feedback: String = "") {
         if (parts.pairing.token() == null && !google.paired()) {
-            message("Open Josh OS and sign in first.")
+            message("Open Kaizen and sign in first.")
         } else if (!google.paired()) {
             message(feedback.ifEmpty { "Connect your private bridge" })
-            label("First pair Google Messages on your bridge. Enter its address and one-time Josh OS code here. Never enter a Google password.")
+            label("First pair Google Messages on your bridge. Enter its address and one-time Kaizen code here. Never enter a Google password.")
             val address = EditText(this).apply {
                 hint = "https://messages.example.com"
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
@@ -95,10 +95,10 @@ class MessagesSetup : Activity() {
         } else if (!google.available()) {
             message("The existing direct link is paused. Forget the link to restore SMS/MMS for selected chats.")
         } else if (parts.pairing.token() == null) {
-            message("Open Josh OS and sign in first.")
+            message("Open Kaizen and sign in first.")
         } else {
             message(feedback.ifEmpty { google.status })
-            label("Selected chats sync through Google Messages. Josh OS requests RCS only. Other numbers still use SMS and MMS.")
+            label("Selected chats sync through Google Messages. Kaizen requests RCS only. Other numbers still use SMS and MMS.")
             if (google.automatic()) {
                 button("Stop adding RCS chats automatically") {
                     work("Updating…") { google.automatic(false); "Existing chats stay linked." }
@@ -146,7 +146,7 @@ class MessagesSetup : Activity() {
                     .setNegativeButton("Cancel", null).show()
             }
         }
-        button("Back to Josh OS") { finish() }
+        button("Back to Kaizen") { finish() }
     }
 
     companion object {

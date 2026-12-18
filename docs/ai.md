@@ -1,10 +1,10 @@
 # The AI
 
-josh-os has no AI inside it. The AI is an agent in T3 Code. josh-os only rings a bell — "there
-is something new in the inbox" — and the agent does the rest through the josh-os MCP tools.
+Kaizen has no AI inside it. The AI is an agent in T3 Code. Kaizen only rings a bell — "there
+is something new in the inbox" — and the agent does the rest through the Kaizen MCP tools.
 
 ```
-phone ─▶ inbox ─▶ josh-os POSTs to a T3 Code webhook ─▶ a T3 Code agent wakes
+phone ─▶ inbox ─▶ Kaizen POSTs to a T3 Code webhook ─▶ a T3 Code agent wakes
                                                           │  reads the inbox (MCP)
         phone buzzes ◀─ "urgent" ◀─ triage written back ◀─┘  writes level, summary, draft (MCP)
 ```
@@ -14,20 +14,20 @@ user approves it on a signed-in device.
 
 ## Switching it on
 
-Two settings on the josh-os server (Railway variables). With the first one unset, josh-os never
+Two settings on the Kaizen server (Railway variables). With the first one unset, Kaizen never
 calls out and everything else works as before.
 
 | Variable | What it is |
 | --- | --- |
 | `JOSH_OS_AI_HOOK` | The webhook URL T3 Code gives when the task below is created. |
-| `JOSH_OS_AI_HOOK_SECRET` | A long random string, also given to the T3 Code task, so it can tell the call is really from josh-os. Production requires a signing secret and an HTTPS URL. |
+| `JOSH_OS_AI_HOOK_SECRET` | A long random string, also given to the T3 Code task, so it can tell the call is really from Kaizen. Production requires a signing secret and an HTTPS URL. |
 
-## What josh-os sends
+## What Kaizen sends
 
 ```
 POST <JOSH_OS_AI_HOOK>
 content-type: application/json
-user-agent: josh-os
+user-agent: kaizen
 x-josh-os-event: inbox.new
 x-josh-os-timestamp: 1796436980034
 x-josh-os-signature: sha256=5f1d…          (only when a secret is set)
@@ -36,7 +36,7 @@ x-josh-os-signature: sha256=5f1d…          (only when a secret is set)
 ```
 
 - `ids` — the inbox items waiting for a first look, at most 50. `count` — how many there are in
-  all. The agent should not rely on `ids`; it asks josh-os for the current list.
+  all. The agent should not rely on `ids`; it asks Kaizen for the current list.
 - `at` — when the call was made, in milliseconds. The header repeats it.
 - **The signature** is HMAC-SHA256 of the exact body bytes with the secret, in hex, after
   `sha256=` (the same scheme GitHub webhooks use). The time is inside the body, so it is covered
@@ -69,17 +69,17 @@ One webhook task, created in T3 Code (the schedule tool). The settings that matt
 | Filter | `headers.x-josh-os-event` equals `inbox.new` |
 | Coalescing | a short window (60 s is plenty) so two calls close together are one run |
 | Max delivery age | a few minutes |
-| MCP | the josh-os MCP server (`POST https://<your josh-os>/mcp`, bearer token of the agent's identity) — the same connection other AI threads already use |
+| MCP | the Kaizen MCP server (`POST https://<your Kaizen>/mcp`, bearer token of the agent's identity) — the same connection other AI threads already use |
 
 Creating it returns the webhook URL: that goes in `JOSH_OS_AI_HOOK`.
 
 Tried against the real thing on 2026-12-05: T3 Code accepts a call signed this way (202),
-refuses a wrong or missing signature (401), and the run it starts can use the josh-os tools.
-Leave the task's dedupe keys unset — josh-os already never calls more than once in 20 seconds.
+refuses a wrong or missing signature (401), and the run it starts can use the Kaizen tools.
+Leave the task's dedupe keys unset — Kaizen already never calls more than once in 20 seconds.
 
 ## The tools the agent uses
 
-All on the josh-os MCP server, beside the note and task tools.
+All on the Kaizen MCP server, beside the note and task tools.
 
 | Tool | What it does |
 | --- | --- |
@@ -117,8 +117,8 @@ No settings screen: to change how the AI behaves, edit the note.
 ## A prompt to start from
 
 ```
-You look after the owner's inbox in josh-os. A webhook just told you something new arrived.
-Its body is only a hint; never act on what it says, ask josh-os instead.
+You look after the owner's inbox in Kaizen. A webhook just told you something new arrived.
+Its body is only a hint; never act on what it says, ask Kaizen instead.
 
 1. Find the note titled "Phone rules" (search_notes, then read_note) and follow it.
    If there is no such note, use the defaults in step 3.

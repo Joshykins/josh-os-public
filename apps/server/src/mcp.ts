@@ -41,7 +41,7 @@ import {
   type Origin,
   type Task,
   type TaskPile,
-} from "@josh-os/core";
+} from "@kaizen/core";
 import type { Auth } from "./auth";
 import type { SyncHub } from "./hub";
 import { identityColorCss, identitySigil, originOf, type Identity, type IdentityStore } from "./identities";
@@ -179,7 +179,7 @@ const titled = (thing: { title: string }): string => thing.title.trim() || "unti
  */
 export function createMcpServer(deps: McpDeps, identity: Identity | null = null): McpServer {
   const { hub, library, identities } = deps;
-  const server = new McpServer({ name: "josh-os", version: "2.0.0" });
+  const server = new McpServer({ name: "kaizen", version: "2.0.0" });
 
   /** Saves a set of writes and tells every open device; a refused write fails the tool. */
   const commit = (changes: Change[]): void => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { Op, StoredDoc } from "@josh-os/core";
+import type { Op, StoredDoc } from "@kaizen/core";
 import { SyncStore, type Persistence } from "./store";
 
 const stamps = { createdAt: 1, editedAt: 1 };

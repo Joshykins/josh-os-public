@@ -1,7 +1,7 @@
 // The browser entry provides synchronous ZIP without adding a Node worker bootstrap to the server bundle.
 import { zipSync } from "fflate/browser";
 import { readFile } from "node:fs/promises";
-import { BRAND_ROOT, brandRoot, FACTION_POSTER, FACTION_PREVIEW } from "@josh-os/core";
+import { BRAND_ROOT, brandRoot, FACTION_POSTER, FACTION_PREVIEW } from "@kaizen/core";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
-import type { Task } from "@josh-os/core";
+import type { Task } from "@kaizen/core";
 import { InboxRow } from "../inbox/InboxRow";
 import { useNow } from "../inbox/InboxView";
 import { inboxParts, inboxRows } from "../inbox/model";
@@ -73,7 +73,7 @@ export function Home() {
   return (
     <div className="home">
       <section className="hero rise">
-        <div className="contours" aria-hidden><i /></div>
+        <div className="contours" aria-hidden />
         <p className="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p>
         <h1 className="hero-title">{greeting()}</h1>
         <p className="hero-sub">

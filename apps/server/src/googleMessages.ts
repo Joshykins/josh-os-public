@@ -8,7 +8,7 @@ const MEDIA_HEADERS = ["content-disposition", "content-type", "content-length", 
 const SEND_LIMIT = 36 * 1024 * 1024;
 const JSON_LIMIT = 16 * 1024;
 
-// The bridge owns the private socket. Only the signed-in Josh OS UI may use it.
+// The bridge owns the private socket. Only the signed-in Kaizen UI may use it.
 export async function googleMessagesRoute(
   req: IncomingMessage, res: ServerResponse, url: URL, auth: Auth, socketPath?: string,
 ): Promise<void> {

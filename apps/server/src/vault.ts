@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { DatabaseSync } from "node:sqlite";
-import { VAULT_LIMIT, VaultWriteSchema } from "@josh-os/core";
+import { VAULT_LIMIT, VaultWriteSchema } from "@kaizen/core";
 import type { Auth } from "./auth";
 
 export function vaultRoute(db: DatabaseSync, auth: Auth) {

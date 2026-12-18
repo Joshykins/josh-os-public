@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { BUILD_ID } from "../../../update";
-import { BRAND_ROOT, brandRoot, FACTION_POSTER, FILE_HREF, isBrandSection, fileKind, formatBytes, type FileKind } from "@josh-os/core";
+import { BRAND_ROOT, brandRoot, FACTION_POSTER, FILE_HREF, isBrandSection, fileKind, formatBytes, type FileKind } from "@kaizen/core";
 import { localSrc, retryUpload, useUploads } from "../../files";
 import { htmlFile } from "../../html";
 import { HtmlAttachment, InlineHtml } from "../../HtmlViewer";

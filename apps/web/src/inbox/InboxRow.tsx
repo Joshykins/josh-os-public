@@ -3,7 +3,7 @@
 // is: the whole message, and the reply if there is one to send. Home and
 // the inbox both use this row.
 import { memo, useEffect, useRef, useState, type MouseEvent } from "react";
-import type { Inbox, ThreadMessage } from "@josh-os/core";
+import type { Inbox, ThreadMessage } from "@kaizen/core";
 import { showToast } from "../notes/actions";
 import { useStore } from "../sync/react";
 import { reward } from "../ui/feedback";

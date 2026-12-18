@@ -34,7 +34,7 @@ function selectPhone() {
 function installed(serial) {
   const shell = (...args) => run(adb, ["-s", serial, "shell", ...args]);
   const path = shell("pm", "path", "os.josh.phone").match(/^package:(\/data\/app\/[\w=+./~-]+\/base\.apk)\r?$/m)?.[1];
-  if (!path) throw Error("Expected an existing Josh OS installation.");
+  if (!path) throw Error("Expected an existing Kaizen installation.");
   const code = Number(shell("dumpsys", "package", "os.josh.phone").match(/\bversionCode=(\d+)/)?.[1]);
   const sha256 = shell("sha256sum", path).split(/\s/)[0];
   return { code, sha256 };

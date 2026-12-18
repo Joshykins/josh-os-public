@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { taskChanges, type Task } from "@josh-os/core";
+import { taskChanges, type Task } from "@kaizen/core";
 import { SyncStore } from "./store";
 
 const stamps = { createdAt: 1, editedAt: 1 };

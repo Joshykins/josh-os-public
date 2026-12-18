@@ -70,7 +70,7 @@ export function registerServiceWorker(): void {
   if (BUILD_ID === "dev" || !("serviceWorker" in navigator)) return;
   addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
-      console.warn("josh-os: offline support unavailable", error);
+      console.warn("Kaizen: offline support unavailable", error);
     });
   });
 }

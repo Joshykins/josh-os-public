@@ -1,6 +1,6 @@
 import { installBrandNote, installMarketingNote } from "./marketing";
 import { expect, it } from "vitest";
-import { fileNoteTrees, studioNoteIds, removeNoteChanges } from "@josh-os/core";
+import { fileNoteTrees, studioNoteIds, removeNoteChanges } from "@kaizen/core";
 import { noteChanges, startTestApp } from "./testing";
 
 it("files reviewed trees once, keeps links and bodies intact and reverses without reverting edits", async () => {

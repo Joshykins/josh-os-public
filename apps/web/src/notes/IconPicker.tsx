@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Note } from "@josh-os/core";
+import type { Note } from "@kaizen/core";
 import { useStore } from "../sync/react";
 import { SearchIcon } from "../ui/icons";
 import { isTouch, place, useDismiss, visibleBox } from "./float";

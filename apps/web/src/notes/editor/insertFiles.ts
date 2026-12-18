@@ -3,7 +3,7 @@
 // takes the file's address once the server has it. Only then does it reach
 // the Markdown: a block still uploading serializes to nothing.
 import type { Editor } from "@tiptap/core";
-import { fileKind } from "@josh-os/core";
+import { fileKind } from "@kaizen/core";
 import { forgetUpload, startUpload, type UploadedFile } from "../files";
 
 let picker: HTMLInputElement | null = null;

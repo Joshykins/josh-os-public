@@ -16,10 +16,10 @@ import android.provider.Settings
  * away once its thing is granted, and the screen with the last of them.
  */
 enum class Need(val button: String, val why: String) {
-    NOTIFICATIONS("Let josh-os see notifications", "So they can land in your inbox."),
-    TEXTS("Let josh-os read and send texts", "Send texts and pictures from this phone. Allow contacts to sync names and numbers to Josh OS."),
-    ALERTS("Let josh-os alert you", "It stays silent except for the rare thing that cannot wait."),
-    BACKGROUND("Let josh-os stay connected", "Otherwise Android cuts it off while the phone sleeps, and an urgent alert waits."),
+    NOTIFICATIONS("Let Kaizen see notifications", "So they can land in your inbox."),
+    TEXTS("Let Kaizen read and send texts", "Send texts and pictures from this phone. Allow contacts to sync names and numbers to Kaizen."),
+    ALERTS("Let Kaizen alert you", "It stays silent except for the rare thing that cannot wait."),
+    BACKGROUND("Let Kaizen stay connected", "Otherwise Android cuts it off while the phone sleeps, and an urgent alert waits."),
 }
 
 object Permissions {

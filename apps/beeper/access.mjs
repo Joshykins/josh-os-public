@@ -46,7 +46,7 @@ async function authorize() {
   try {
     const register = await fetch(local + "/oauth/register", { method: "POST", redirect: "error",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        client_name: "Josh OS Messages", redirect_uris: [redirect], token_endpoint_auth_method: "none",
+        client_name: "Kaizen Messages", redirect_uris: [redirect], token_endpoint_auth_method: "none",
         response_types: ["code"], grant_types: ["authorization_code"], scope: "read write",
       }) });
     if (!register.ok) throw Error("registration");

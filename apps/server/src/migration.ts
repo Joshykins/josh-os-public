@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { applyOp, type CollectionName, type StoredFile } from "@josh-os/core";
+import { applyOp, type CollectionName, type StoredFile } from "@kaizen/core";
 import { filesDirFor } from "./config";
 import { DocStore, type DocWrite } from "./db";
 import { FileIndex } from "./files";
@@ -87,7 +87,7 @@ export function migrate(options: MigrateOptions): MigrateReport {
     const tables = new Set(
       (old.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).map((r) => r.name),
     );
-    if (!tables.has("snapshot")) throw new MigrationRefused(`${from} is not an old josh-os database (it has no saved state)`);
+    if (!tables.has("snapshot")) throw new MigrationRefused(`${from} is not a legacy database (it has no saved state)`);
     const row = old.prepare("SELECT json, updated_at FROM snapshot WHERE id = 1").get() as
       | { json: string; updated_at: number }
       | undefined;
@@ -123,7 +123,7 @@ export function migrate(options: MigrateOptions): MigrateReport {
   // The same old save must always give the same documents, so a focus
   // nothing else dates takes the time of the save itself, not "now".
   const library = readOldSave(raw, savedAt);
-  if (!library) throw new MigrationRefused(`the saved state in ${from} is not a josh-os save`);
+  if (!library) throw new MigrationRefused(`the saved state in ${from} is not a legacy save`);
   // Names this exact old save, so running the same migration again is recognised.
   const fingerprint = createHash("sha256").update(json).digest("hex");
 

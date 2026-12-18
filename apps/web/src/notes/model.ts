@@ -1,10 +1,10 @@
-import { bySort, type Focus, type Note } from "@josh-os/core";
+import { bySort, type Focus, type Note } from "@kaizen/core";
 
 /**
  * The pure parts of the library: ordering, the tree, and moving pages
  * around. No React, no store. What a link to a note or a recipe looks like
  * when read (NOTE_HREF, RECIPE_HREF, linkedNoteIds) and the sidebar's order
- * (bySort) are the shared rules in @josh-os/core.
+ * (bySort) are the shared rules in @kaizen/core.
  */
 
 // --- links, as written into a note's Markdown -----------------------------------

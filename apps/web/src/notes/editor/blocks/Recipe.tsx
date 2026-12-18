@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
-import { openRunOf, RECIPE_HREF } from "@josh-os/core";
+import { openRunOf, RECIPE_HREF } from "@kaizen/core";
 import { useCollection, useStore } from "../../../sync/react";
 import { describeTask, openTask, renameTask, runRecipe } from "../../../tasks/actions";
 import { indexTasks } from "../../../tasks/model";

@@ -1,4 +1,4 @@
-import { webMessages, type TextThread } from "@josh-os/core";
+import { webMessages, type TextThread } from "@kaizen/core";
 
 export interface Contact {
   name: string;

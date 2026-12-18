@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import type { Change } from "@josh-os/core";
+import type { Change } from "@kaizen/core";
 import { SEARCH_LIMIT } from "./search";
 import { noteChanges, SECRET, startTestApp, type TestApp } from "./testing";
 

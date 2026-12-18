@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import type { Inbox } from "@josh-os/core";
+import type { Inbox } from "@kaizen/core";
 
 const MAX_BYTES = 32 * 1024 * 1024;
 const TYPES = {

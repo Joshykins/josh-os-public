@@ -16,7 +16,7 @@ export class Crash extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error("josh-os: a screen crashed", error, info.componentStack);
+    console.error("Kaizen: a screen crashed", error, info.componentStack);
   }
 
   private recover = (): void => {

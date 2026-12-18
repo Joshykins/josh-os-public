@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Josh OS · Messages",
+  "name": "Kaizen · Messages",
   "version": "1.0.1",
-  "description": "Sync reactions and delivery details from the open Google Messages conversation with your paired Josh OS history.",
+  "description": "Sync reactions and delivery details from the open Google Messages conversation with your paired Kaizen history.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvOaO1BulTi9xjicOuV8J2RYC68KKbHEA+xcX8iz8DUr5yNvp4X1K9KBfXmd5xrOp9YPEDW4+njhvzLGAIxIAtdi3zIUmVTZSTM3ajZgtTn63qgkSPjqE5aLY7a6muuJDr/cFAzZ4A4rlcNg1Bcwoj+8k7MGFGtueoMA7/EEh0VaMvyIZ7Di0ziBD84UDHnzVi0gyoIU3SNTMEWYhfYUCqReGiyfmf0Q9LCRewjW9RBmc2xSfwY8z8kITWZAXzMeFXRTPcip3Q0CxmXZJ83qQZc/nL4zyBNZPbbGIfqIpo4LvPPsxOzydXozfhnYexXLsccItOVqzADFuBVnydIFlPwIDAQAB",
   "background": {
     "service_worker": "background.js"

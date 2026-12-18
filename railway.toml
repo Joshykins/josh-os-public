@@ -1,4 +1,4 @@
-# Railway service config for josh-os (server + web app in one container).
+# Railway service config for Kaizen (server + web app in one container).
 # In the Railway dashboard: attach a volume at /data and set JOSH_OS_TOKEN,
 # the one secret that unlocks the app.
 [build]

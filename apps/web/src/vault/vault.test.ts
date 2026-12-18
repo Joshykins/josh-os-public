@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { VaultEnvelopeSchema } from "@josh-os/core";
+import { VaultEnvelopeSchema } from "@kaizen/core";
 import { createVault, encrypt, unlock } from "./crypto";
 import { filteredItems, initialContents, newItem, newProject, projectError, validContents } from "./model";
 

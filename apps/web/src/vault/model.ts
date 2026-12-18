@@ -1,4 +1,4 @@
-import { workspaceIds, type Scope, type Workspace } from "@josh-os/core";
+import { workspaceIds, type Scope, type Workspace } from "@kaizen/core";
 
 export const kinds = ["Login", "API key", "Token", "SSH key", "Database", "Secure note", "Other"] as const;
 export interface Item {
@@ -36,7 +36,7 @@ export function newProject(scope: Scope): Project {
 
 export function initialContents(): Contents {
   return {
-    projects: ["josh-os"].map(name => ({ ...newProject("personal"), name, repos: [name] })),
+    projects: ["kaizen-public"].map(name => ({ ...newProject("personal"), name, repos: [name] })),
     items: [],
   };
 }

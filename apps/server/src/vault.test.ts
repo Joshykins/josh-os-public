@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { VAULT_LIMIT } from "@josh-os/core";
+import { VAULT_LIMIT } from "@kaizen/core";
 import { SECRET, startTestApp, type TestApp } from "./testing";
 
 describe("private vault", () => {

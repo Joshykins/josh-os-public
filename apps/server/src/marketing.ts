@@ -1,4 +1,4 @@
-import { bornNote, BRAND_SECTIONS, FACTION_POSTER, studioNoteIds, toOps } from "@josh-os/core";
+import { bornNote, BRAND_SECTIONS, FACTION_POSTER, studioNoteIds, toOps } from "@kaizen/core";
 import type { App } from "./app";
 
 /** Install the original poster as an editable note once. A deleted card retains

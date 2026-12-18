@@ -2,7 +2,7 @@
 // comes next, and, folded away, what is parked, what is done, and the
 // recipes. Nothing to set up: it shows what there is.
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { openRunOf, rootOf, type Task } from "@josh-os/core";
+import { openRunOf, rootOf, type Task } from "@kaizen/core";
 import { useCollection, useStore } from "../sync/react";
 import { reward } from "../ui/feedback";
 import { ChevronIcon, PlusIcon } from "../ui/icons";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ClientMessage, Op, ServerMessage, StoredDoc } from "@josh-os/core";
+import type { ClientMessage, Op, ServerMessage, StoredDoc } from "@kaizen/core";
 import { DocStore } from "./db";
 import { SyncHub, type Peer } from "./hub";
 

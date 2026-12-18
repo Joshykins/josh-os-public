@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { singleEmoji, toOps, webMessages } from "@josh-os/core";
+import { singleEmoji, toOps, webMessages } from "@kaizen/core";
 import type { PhoneDeps } from "./phone";
 
 const emoji = z.string().max(64).refine(singleEmoji).nullable();

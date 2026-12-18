@@ -17,7 +17,7 @@ import java.util.concurrent.Executors
 /** Read one requested attachment through the paired connection. No arbitrary URIs or file paths. */
 class PhoneMedia(private val parts: Parts) {
     private val resolver = parts.app.contentResolver
-    private val worker = Executors.newFixedThreadPool(2) { Thread(it, "josh-os-media").apply { isDaemon = true } }
+    private val worker = Executors.newFixedThreadPool(2) { Thread(it, "Kaizen-media").apply { isDaemon = true } }
 
     fun fetch(job: JSONObject, token: String) {
         worker.execute {

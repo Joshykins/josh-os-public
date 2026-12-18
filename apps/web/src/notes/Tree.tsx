@@ -2,7 +2,7 @@
 // up and put down somewhere else.
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { rootWorkspace, WORKSPACES, workspaceIds, type Note, type Scope } from "@josh-os/core";
+import { rootWorkspace, WORKSPACES, workspaceIds, type Note, type Scope } from "@kaizen/core";
 import { useStore } from "../sync/react";
 import { reward } from "../ui/feedback";
 import { ChevronIcon, DotsIcon, PencilIcon, PlusIcon, SearchIcon, TrashIcon } from "../ui/icons";

@@ -1,5 +1,5 @@
 // Everything the app does to tasks. Each action runs the same rule the AI
-// tools run (from @josh-os/core) on the whole list, then writes only what
+// tools run (from @kaizen/core) on the whole list, then writes only what
 // the rule changed — as one step, so the screen settles once.
 import {
   bornTask,
@@ -24,7 +24,7 @@ import {
   toggleDone,
   type Origin,
   type Task,
-} from "@josh-os/core";
+} from "@kaizen/core";
 import type { SyncStore } from "../sync/store";
 import { PILE_OF_SECTION, type Section } from "./model";
 

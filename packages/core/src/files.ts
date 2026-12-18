@@ -181,7 +181,7 @@ export function formatBytes(size: number): string {
   return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`;
 }
 
-/** Unlike share-by-ID file links, the poster requires a Josh OS session. */
+/** Unlike share-by-ID file links, the poster requires a Kaizen session. */
 export const FACTION_POSTER = "/api/studio/studio-poster.png";
 export const FACTION_PREVIEW = "/api/studio/factions-preview.webp";
 

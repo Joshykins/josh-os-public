@@ -1,4 +1,4 @@
-import { InboxSchema, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Inbox } from "@kaizen/core";
 import type { DocStore } from "./db";
 
 /**

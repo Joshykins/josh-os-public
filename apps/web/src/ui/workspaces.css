@@ -14,7 +14,6 @@
 :root[data-theme="light"]:has(.app[data-workspace="personal"]) { --accent: #087354 }
 :root[data-theme="light"]:has(.app[data-workspace="work"]) { --accent: #905300 }
 :root[data-theme="light"]:has(.app[data-workspace="studio"]) { --accent: #ab320b }
-.app[data-workspace]:not([data-workspace="all"]) .j-accent { fill: var(--signal) }
 
 .workspace-switch {
   position: relative;
@@ -77,7 +76,7 @@
 .ws-option[aria-checked="true"] { background: color-mix(in srgb, var(--ws-color) 12%, var(--surface)) }
 .ws-option:hover { background: var(--wash-2) }
 .ws-option > svg { margin-left: auto; color: var(--ws-color) }
-.ws-all { --ws-color: light-dark(#04698b, #61d7ff) }
+.ws-all { --ws-color: light-dark(#805311, #e1b969) }
 .ws-personal { --ws-color: light-dark(#087354, #55e6b6) }
 .ws-studio { --ws-color: light-dark(#b33a10, #ff8159) }
 .ws-work { --ws-color: light-dark(#905300, #ffc34d) }

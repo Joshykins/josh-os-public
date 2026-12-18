@@ -1,4 +1,4 @@
-import type { VaultEnvelope } from "@josh-os/core";
+import type { VaultEnvelope } from "@kaizen/core";
 import { validContents, type Contents } from "./model";
 
 type Header = Pick<VaultEnvelope, "version" | "salt" | "password" | "recovery">;

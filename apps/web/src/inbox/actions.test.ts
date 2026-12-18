@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { InboxSchema, type Change, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Change, type Inbox } from "@kaizen/core";
 import { cancelChanges, finishChanges, inboxPath, replyChanges, textChanges, textsPath } from "./actions";
 
 function inbox(id: string, extra: Partial<Inbox> = {}): Inbox {

@@ -60,7 +60,7 @@ test("the recent interval stops at a filtered or missing message while older mat
 
 process.env.JOSH_OS_URL = "https://josh.example";
 
-test("worker only reads Beeper and posts matched metadata to the scoped Josh OS endpoint", async t => {
+test("worker only reads Beeper and posts matched metadata to the scoped Kaizen endpoint", async t => {
   const { run } = await import("./sync.mjs");
   const calls = [], posted = [], reports = [];
   let accounts = [];

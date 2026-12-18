@@ -2,7 +2,7 @@
 // directly: it works that out from these documents. A reply goes out
 // because an item says `reply` + `replyState: "queued"`; a notification is
 // cleared on the phone because its item says `doneAt`.
-import { isOpenInbox, newId, threadKeyOf, type Change, type Inbox, type Origin } from "@josh-os/core";
+import { isOpenInbox, newId, threadKeyOf, type Change, type Inbox, type Origin } from "@kaizen/core";
 import type { RcsRoute } from "./contacts";
 import type { SyncStore } from "../sync/store";
 

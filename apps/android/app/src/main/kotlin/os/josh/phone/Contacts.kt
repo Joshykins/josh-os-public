@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
 /** One complete address book per phone. A rename or deletion replaces the old snapshot. */
 class Contacts(private val parts: Parts) {
     private val app = parts.app
-    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "josh-os-contacts").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "Kaizen-contacts").apply { isDaemon = true } }
     private var scheduled: ScheduledFuture<*>? = null
     private var watching = false
     private var uploaded: String? = null

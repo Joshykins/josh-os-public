@@ -9,7 +9,7 @@ import {
   type DocRef,
   type Op,
   type StoredDoc,
-} from "@josh-os/core";
+} from "@kaizen/core";
 
 type Fields = Record<string, unknown>;
 
@@ -255,7 +255,7 @@ export class SyncStore {
 
   /** The server refused a write: forget it and show what the server has. */
   nack(opId: string, reason: string): void {
-    console.warn(`josh-os: the server refused a write (${reason})`);
+    console.warn(`Kaizen: the server refused a write (${reason})`);
     this.drop(new Set([opId]));
   }
 

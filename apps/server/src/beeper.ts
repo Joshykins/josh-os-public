@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { toOps, webMessages, WebMessageSchema } from "@josh-os/core";
+import { toOps, webMessages, WebMessageSchema } from "@kaizen/core";
 import type { PhoneDeps } from "./phone";
 import { same } from "./auth";
 

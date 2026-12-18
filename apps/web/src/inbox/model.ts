@@ -1,6 +1,6 @@
 // What the inbox shows, worked out from the inbox documents. Nothing here
 // touches the screen or the store, so every rule can be tested on its own.
-import { byInboxOrder, hasPendingDraft, isOpenInbox, threadKeyOf, threadMessages, type Inbox, type ThreadMessage } from "@josh-os/core";
+import { byInboxOrder, hasPendingDraft, isOpenInbox, threadKeyOf, threadMessages, type Inbox, type ThreadMessage } from "@kaizen/core";
 
 /** Where in the inbox section an address points. */
 export interface InboxRoute {

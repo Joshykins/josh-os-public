@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { alignFamilies, OriginSchema, type Focus, type Note, type Task } from "@josh-os/core";
+import { alignFamilies, OriginSchema, type Focus, type Note, type Task } from "@kaizen/core";
 import { alignIdentities, IdentitySchema, type Identity } from "./identities";
 
 // Reads what the old app saved: one big JSON blob holding everything —

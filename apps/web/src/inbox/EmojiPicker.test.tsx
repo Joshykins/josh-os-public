@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { InboxSchema, textThreads } from "@josh-os/core";
+import { InboxSchema, textThreads } from "@kaizen/core";
 import { Compose } from "./Compose";
 import { MessageBody } from "./MessageBody";
 import { textChanges } from "./actions";

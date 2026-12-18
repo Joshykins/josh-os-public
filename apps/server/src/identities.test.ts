@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { EAGER_COLLECTIONS } from "@josh-os/core";
+import { EAGER_COLLECTIONS } from "@kaizen/core";
 import { DocStore } from "./db";
 import { alignIdentities, identityColorCss, identitySigil, IdentityStore, originOf, type Identity } from "./identities";
 

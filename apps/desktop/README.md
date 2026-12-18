@@ -1,6 +1,6 @@
-# josh-os on the desktop
+# Kaizen on the desktop
 
-One window showing josh-os, for Windows and macOS. Like the Android app, everything in it
+One window showing Kaizen, for Windows and macOS. Like the Android app, everything in it
 comes from the server, so a deploy reaches the desktop app on its own. There is nothing to
 update here unless this folder changes.
 
@@ -8,7 +8,7 @@ What the window does beyond a browser tab:
 
 - stays signed in, and remembers its size and place,
 - opens other sites in your real browser,
-- shows a small "can't reach josh-os" page when offline, and comes back when it can,
+- shows a small "can't reach Kaizen" page when offline, and comes back when it can,
 - only one copy runs; opening it again brings the window forward,
 - on macOS, closing the window keeps the app in the dock, as Mac apps do.
 
@@ -26,8 +26,8 @@ Electron stays out of the server build.
 cd apps/desktop
 npm install
 npm start               # run it
-npm run dist:mac        # dist/*.dmg and dist/mac-arm64/josh-os.app
-npm run dist:win        # dist/josh-os-setup-*.exe (works from a Mac too)
+npm run dist:mac        # dist/*.dmg and dist/mac-arm64/Kaizen.app
+npm run dist:win        # dist/Kaizen-setup-*.exe (works from a Mac too)
 ```
 
 Run `pnpm icons` at the repository root to render `build/icon.png` at 1024px from `apps/web/public/icon.svg`.

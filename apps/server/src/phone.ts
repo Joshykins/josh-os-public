@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
-import { toOps, type Origin } from "@josh-os/core";
+import { toOps, type Origin } from "@kaizen/core";
 import { presentedToken, type Auth } from "./auth";
 import type { SyncHub } from "./hub";
 import type { Identity, IdentityStore } from "./identities";
@@ -435,7 +435,7 @@ export class PhoneBridge {
   }
 
   /**
-   * Pairing: the phone app shows the josh-os web page, already signed in;
+   * Pairing: the phone app shows the Kaizen web page, already signed in;
    * that page asks here for a token and hands it to the app. Asking again
    * for the same device gives the same token, so pairing twice is harmless.
    */

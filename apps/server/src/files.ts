@@ -3,7 +3,7 @@ import { rename, stat, unlink } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { filePath, mimeFor, newId, type StoredFile } from "@josh-os/core";
+import { filePath, mimeFor, newId, type StoredFile } from "@kaizen/core";
 
 // Note attachments. POST /file stores one upload — the raw body, with the
 // name in `x-file-name` (URL-encoded) and the type in content-type — under

@@ -1,5 +1,5 @@
 {
-  "name": "@josh-os/server",
+  "name": "@kaizen/server",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@josh-os/core": "workspace:*",
+    "@kaizen/core": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "fflate": "0.8.3",
     "ws": "^8.23.0",

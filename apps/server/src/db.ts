@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync, type StatementSync } from "node:sqlite";
-import type { CollectionName, StoredDoc } from "@josh-os/core";
+import type { CollectionName, StoredDoc } from "@kaizen/core";
 
 interface DocRow {
   collection: string;

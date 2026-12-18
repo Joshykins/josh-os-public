@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
-import type { CollectionName, DocOf } from "@josh-os/core";
+import type { CollectionName, DocOf } from "@kaizen/core";
 import type { Connection } from "./connection";
 import type { SyncStatus, SyncStore } from "./store";
 

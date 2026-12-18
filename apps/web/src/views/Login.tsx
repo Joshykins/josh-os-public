@@ -39,7 +39,7 @@ export function Login({ onSignedIn }: { onSignedIn: () => void }) {
       <ThemeSwitch />
       <form className="glass login-card rise" onSubmit={(event) => void submit(event)} data-reward>
         <h1><Wordmark /></h1>
-        <p className="hero-sub">Enter your secret to open it on this device.</p>
+        <p className="hero-sub">Enter your secret to sign in on this device.</p>
         <input
           className="field"
           type="password"
@@ -56,7 +56,7 @@ export function Login({ onSignedIn }: { onSignedIn: () => void }) {
           </p>
         )}
         <button type="submit" className="btn btn-primary btn-wide" disabled={!secret || busy}>
-          {busy ? "Opening…" : "Open Josh OS"} <ArrowRightIcon size={17} />
+          {busy ? "Opening…" : "Open Kaizen"} <ArrowRightIcon size={17} />
         </button>
       </form>
     </main>

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isOpenInbox, singleEmoji, newId, WebMessageSchema, threadKeyOf, type Change, type Inbox, type Origin } from "@josh-os/core";
+import { isOpenInbox, singleEmoji, newId, WebMessageSchema, threadKeyOf, type Change, type Inbox, type Origin } from "@kaizen/core";
 
 /**
  * Turns what the phone reports into inbox writes. Pure: the inbox as it

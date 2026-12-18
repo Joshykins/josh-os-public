@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { createHash, webcrypto } from "node:crypto";
 import { JSDOM } from "jsdom";
 import { describe, expect, it, vi } from "vitest";
-import { InboxSchema, threadMessages, type Inbox } from "@josh-os/core";
-import { webMessages } from "@josh-os/core";
+import { InboxSchema, threadMessages, type Inbox } from "@kaizen/core";
+import { webMessages } from "@kaizen/core";
 const { contactsByHash, digest, extensionId, prepare, reconcile } = webMessages;
 type Snapshot = webMessages.Snapshot;
 

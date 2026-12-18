@@ -1,4 +1,4 @@
-// Josh OS runs this beside a private Matrix homeserver. Upstream owns login,
+// Kaizen runs this beside a private Matrix homeserver. Upstream owns login,
 // reconnection and logout. The Android-facing API never takes a Google session.
 package main
 
@@ -33,7 +33,7 @@ func main() {
 		}
 		return
 	}
-	m := &mxmain.BridgeMain{Name: "josh-messages", Description: "Private Google Messages bridge for Josh OS", URL: "https://github.com/mautrix/gmessages", Version: "26.11", SemCalVer: true, Connector: &connector.GMConnector{}}
+	m := &mxmain.BridgeMain{Name: "josh-messages", Description: "Private Google Messages bridge for Kaizen", URL: "https://github.com/mautrix/gmessages", Version: "26.11", SemCalVer: true, Connector: &connector.GMConnector{}}
 	m.InitVersion("unknown", "unknown", "unknown")
 	m.PreInit()
 	owner := os.Getenv("JOSH_MESSAGES_OWNER")
@@ -124,7 +124,7 @@ func main() {
 			log.Fatal(err)
 		}
 	}()
-	fmt.Println("Josh OS phone API listening on", addr)
+	fmt.Println("Kaizen phone API listening on", addr)
 	code := m.WaitForInterrupt()
 	if closeView != nil {
 		closeView()

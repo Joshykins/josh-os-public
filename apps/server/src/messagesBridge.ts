@@ -1,7 +1,7 @@
 import { request, type IncomingMessage, type ServerResponse } from "node:http";
 import { pipeline } from "node:stream";
 
-/** The phone has its own device key. Never forward Josh OS sessions or arbitrary URLs. */
+/** The phone has its own device key. Never forward Kaizen sessions or arbitrary URLs. */
 export async function messagesRoute(req: IncomingMessage, res: ServerResponse, port?: number): Promise<void> {
   res.setHeader("cache-control", "no-store");
   res.setHeader("x-content-type-options", "nosniff");

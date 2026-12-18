@@ -23,7 +23,7 @@ import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 
 /**
- * The only screen: josh-os in a WebView, edge to edge. The one native
+ * The only screen: Kaizen in a WebView, edge to edge. The one native
  * thing it can show instead is the first-run list of permissions, and
  * only while something on it is still missing.
  */
@@ -159,7 +159,7 @@ class MainActivity : Activity() {
 
     // --- what is on screen ----------------------------------------------------------------
 
-    /** Shows the permission list while anything is missing, josh-os otherwise. */
+    /** Shows the permission list while anything is missing, Kaizen otherwise. */
     private fun refresh() {
         val missing = Permissions.missing(this)
         asking?.let(root::removeView)
@@ -292,12 +292,13 @@ class MainActivity : Activity() {
             compoundDrawablePadding = (8 * dp).toInt()
             gravity = Gravity.CENTER_VERTICAL
             textSize = 30f
-            setTextColor(0xFFF7F7F5.toInt())
+            setTextColor(0xFFF4EAD5.toInt())
+            typeface = android.graphics.Typeface.SERIF
         })
         column.addView(TextView(this).apply {
             text = "Android asks for these once. Then this screen goes away."
             textSize = 16f
-            setTextColor(0xFFD8DADC.toInt())
+            setTextColor(0xFFE1B969.toInt())
             setPadding(0, (8 * dp).toInt(), 0, (24 * dp).toInt())
         })
         for (need in missing) {
@@ -313,7 +314,7 @@ class MainActivity : Activity() {
             column.addView(TextView(this).apply {
                 text = need.why
                 textSize = 13f
-                setTextColor(0xFFA6ABB0.toInt())
+                setTextColor(0xFFB5C5BC.toInt())
                 setPadding((4 * dp).toInt(), (2 * dp).toInt(), (4 * dp).toInt(), (18 * dp).toInt())
             })
         }

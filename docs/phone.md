@@ -1,6 +1,6 @@
 # The phone
 
-How the Android app and the josh-os server talk. This is the whole contract: build the app
+How the Android app and the Kaizen server talk. This is the whole contract: build the app
 against this page and nothing else.
 
 The idea: the phone tells the server what it sees (notifications, texts). An AI looks at each
@@ -51,7 +51,7 @@ The app holds a token of its own. It never keeps the owner's secret.
 
 1. Make a device id once and keep it: 4–64 characters of `A-Z a-z 0-9 _ -` (a random UUID is
    fine).
-2. Ask the user for the server address and the josh-os secret, once.
+2. Ask the user for the server address and the Kaizen secret, once.
 3. Sign in — this gives a session cookie:
 
    ```
@@ -222,7 +222,7 @@ Rules:
 - Google Messages can save RCS copies in the shared MMS store. On this Pixel, reading
   restricted copies requires separate user approval of Android’s per-app
   `READ_RESTRICTED_MESSAGES` setting. This is broader than a single conversation.
-  Josh OS never grants itself access. The user can revoke the setting for `os.josh.phone`
+  Kaizen never grants itself access. The user can revoke the setting for `os.josh.phone`
   from their authorized computer with `adb shell cmd appops set os.josh.phone READ_RESTRICTED_MESSAGES default`.
   Messages that Google Messages keeps private remain unavailable. Notification previews can
   still supply partial context. Outgoing texts and pictures use the phone’s SMS and MMS service.
@@ -230,7 +230,7 @@ Rules:
 ## Direct Google Messages
 
 The [Google Messages guide](google-messages.md) explains why browser pairing
-cannot authorize Josh OS to send RCS. The standard Android client
+cannot authorize Kaizen to send RCS. The standard Android client
 can link to an [independent bridge](../apps/messages-bridge/README.md).
 The optional Go client can maintain direct links established in 0.2.9.
 Both connections use this protocol.
@@ -337,7 +337,7 @@ Every command has the same fields; the ones that do not apply are `null`. `phone
 
 | `type` | When | Fields that matter | What the app does |
 | --- | --- | --- | --- |
-| `alert` | An AI judged something urgent. **The only thing that may make noise.** | `title`, `text`; `phoneKey` and `thread` say what it is about (may be `null` for something an AI raised itself) | Show its own high-importance notification with sound and vibration. Tapping it opens the original notification's `contentIntent` if `phoneKey` is still showing, else josh-os. |
+| `alert` | An AI judged something urgent. **The only thing that may make noise.** | `title`, `text`; `phoneKey` and `thread` say what it is about (may be `null` for something an AI raised itself) | Show its own high-importance notification with sound and vibration. Tapping it opens the original notification's `contentIntent` if `phoneKey` is still showing, else Kaizen. |
 | `reply` | The user approved a reply to a notification. | `phoneKey`, `text` | Find the showing notification with that key (`getActiveNotifications()`), take its action with a free-form `RemoteInput`, fill it (`RemoteInput.addResultsToIntent`) and fire `action.actionIntent.send(...)`. |
 | `sendText` | The user approved a text. | `to` (the number), `text` | `SmsManager.divideMessage` + `sendMultipartTextMessage`, with sent-`PendingIntent`s to learn the outcome. |
 | `dismiss` | The item was handled somewhere else. | `phoneKey` | `cancelNotification(phoneKey)`. |
@@ -438,7 +438,7 @@ all three work.
 Starting with Android 0.2.7 the app asks once for Beeper's optional read
 permission when Beeper Android is installed. Declining leaves regular texting
 available. The [Android provider](https://developers.beeper.com/android/content-providers/api-reference/)
-exposes reactions on original messages. Josh OS watches the chats provider
+exposes reactions on original messages. Kaizen watches the chats provider
 and checks again on the existing phone connection after reconnects or missed
 notifications. It checks up to 150 messages per matched direct Google Messages
 chat. The phone drops private records locally, checks the saved contact and
@@ -447,7 +447,7 @@ at `/api/phone/beeper/android`. The phone needs no desktop connection to read
 badges.
 
 The desktop supplements the phone with receipts and native reaction controls.
-When both sources match, Josh OS keeps both target IDs and takes the current
+When both sources match, Kaizen keeps both target IDs and takes the current
 badges from the phone. Older or unsupported media can lack a match.
 
 ### Sending, changing and removing reactions
@@ -456,14 +456,14 @@ Use the smiley next to a matched bubble to choose an emoji, replace yours or
 remove it. Controls appear only for verified direct conversations where
 Beeper Desktop reports full reaction support and a limit of one per person.
 The Android provider exposes no native reaction write operation. Keep Beeper
-Desktop and the Windows worker running to send reactions from Josh OS.
+Desktop and the Windows worker running to send reactions from Kaizen.
 
 Only a same-origin signed-in browser can POST a choice to
 `/api/phone/beeper/react`. The server sends a one-use request to a waiting
 worker. It expires in 12 seconds. The worker checks the account, recipient,
 capabilities, unique message, previous reaction and expiry before one native
 reaction request. It checks Beeper for the result. A queued result is not a
-delivery receipt. Failed or uncertain requests are never retried by Josh OS.
+delivery receipt. Failed or uncertain requests are never retried by Kaizen.
 There is no SMS fallback, background reaction rule or durable command queue.
 
 ### Background reactions and receipts on Windows
@@ -471,13 +471,13 @@ There is no SMS fallback, background reaction rule or durable command queue.
 The optional worker in `apps/beeper` runs at Windows sign-in with Node 22 and
 Beeper Desktop. The phone still supplies filtered history. The worker checks
 Beeper about every 30 seconds, rotating through older chats. It needs neither
-Chrome nor an open Josh OS window. When Windows sleeps, updates wait until
-the next check. Other signed-in Josh OS devices receive the results through
+Chrome nor an open Kaizen window. When Windows sleeps, updates wait until
+the next check. Other signed-in Kaizen devices receive the results through
 normal inbox sync. After Beeper accepts a reaction, the worker rechecks that
 conversation after 1, 6 and 20 seconds to catch late phone records. These
 checks only read Beeper and never repeat the reaction.
 
-The Pixel sometimes reports a reaction as a separate MMS emoji. Josh OS
+The Pixel sometimes reports a reaction as a separate MMS emoji. Kaizen
 checks the uninterrupted portion of the latest matched Beeper history.
 For each direction and emoji, the extra MMS count must equal the number of
 matching badges. An unrelated reply does not prevent this check. A separate
@@ -486,7 +486,7 @@ message confirmed by Beeper always keeps or regains its own bubble.
 There are two independent approvals. [Google Messages pairing in Beeper](https://help.beeper.com/en_US/chat-networks/google-messages-getting-started-guide)
 uses Google sign-in and the Pixel emoji challenge. This is a [Beeper Cloud
 connection](https://help.beeper.com/en_US/troubleshooting/beeper-on-device-vs-beeper-cloud-what-goes-to-beeper-servers).
-Google credentials and chats are handled by Beeper separately from the Josh OS
+Google credentials and chats are handled by Beeper separately from the Kaizen
 phone filter. Review that tradeoff before pairing. Initial imports are limited
 to the most recent 50 messages in each of up to 25 chats. Older history may
 have no available reactions. The other approval grants access to the local
@@ -499,12 +499,12 @@ For a new installation, copy `access.mjs`, `match.mjs`, `sync.mjs`, `reactions.m
 the Windows user who runs Beeper.
 
 1. Run `node.exe access.mjs authorize` and approve the local connection.
-2. Run `node.exe access.mjs pair` once. This creates a new random Josh OS
+2. Run `node.exe access.mjs pair` once. This creates a new random Kaizen
    credential. Windows DPAPI protects both secrets under the current user.
    Register only the digest in `pair.sha256` with an owner-authenticated
    HTTPS POST to `/api/phone/beeper/register` using JSON `{"digest":"<hex>"}`.
    Registration replaces any prior worker. Keep the owner token off the worker.
-3. Run `.\start.ps1`. The limited user task is named **Josh OS Messages sync**.
+3. Run `.\start.ps1`. New installations use **Kaizen Messages sync**. Upgrades reuse the existing **Josh OS Messages sync** task.
    The local `status.json` contains a timestamp, state and counts. For updates,
    stop the task, replace the scripts and restart it without pairing again.
 
@@ -518,7 +518,7 @@ A reaction must be on a uniquely matched message. Extra provider emoji require
 matching counts in a continuous, reconciled interval. A gap in older history
 cannot clear a newer standalone emoji. The original records remain recoverable.
 
-To disconnect, stop and unregister **Josh OS Messages sync**, revoke the local
+To disconnect, stop and unregister the sync task, revoke the local
 approval in Beeper and POST `{"digest":null}` to the owner registration route.
 Removing the separate Google Messages account from Beeper affects its stored
 history. Review Beeper's account settings before doing so.
@@ -529,17 +529,17 @@ The shared Android SMS/MMS provider sometimes contains an emoji without a
 target. The phone cannot identify a reaction from that row. Google Messages for
 web displays native reactions on their actual bubbles. The optional Chrome
 companion reads that public interface locally. It uses the existing Google
-pairing and the signed-in Josh OS tab. USB is unnecessary.
+pairing and the signed-in Kaizen tab. USB is unnecessary.
 
-1. Download `/josh-os-messages.zip` from Josh OS and unzip it to a permanent
+1. Download `/kaizen-messages.zip` from Kaizen and unzip it to a permanent
    folder. A checkout can use
    `apps/messages-chrome` directly.
 2. Open `chrome://extensions`, enable Developer mode, choose Load unpacked and
    select the folder containing the manifest. Reload both tabs.
 3. For this optional source, open Google Messages for web in that profile. Pair it through
    Google if needed. Open a saved direct conversation. Chrome syncs the loaded
-   messages every few seconds while Josh OS is open. Scroll up in Messages for
-   older history. The other Josh OS clients get matched details through normal
+   messages every few seconds while Kaizen is open. Scroll up in Messages for
+   older history. The other Kaizen clients get matched details through normal
    inbox sync. Remove the extension to disconnect.
 
 Only the configured production origin can request a match. No cookies, Google
@@ -564,7 +564,7 @@ reaction time here.
 The per-bubble action checks the live chat and target again, then focuses that
 bubble in Google Messages. Choose, change or remove the reaction there. The
 extension never clicks a send or reaction button. RCS composition and transport
-selection remain in Google Messages. The standard Josh OS composer uses the
+selection remain in Google Messages. The standard Kaizen composer uses the
 phone's SMS and MMS APIs.
 
 ## Native updates over HTTPS

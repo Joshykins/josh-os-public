@@ -1,4 +1,4 @@
-import type { ClientMessage, DocRef, ServerMessage } from "@josh-os/core";
+import type { ClientMessage, DocRef, ServerMessage } from "@kaizen/core";
 import type { SyncStore } from "./store";
 
 export interface ConnectionEvents {

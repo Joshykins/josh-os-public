@@ -14,14 +14,14 @@ import java.util.concurrent.TimeUnit
  * The notification listener: Android tells it about every notification
  * that appears, changes or goes away, and it passes on the ones the
  * privacy filter allows. Android keeps this service running, so it is
- * also what keeps the connection to josh-os (the Bridge) alive.
+ * also what keeps the connection to Kaizen (the Bridge) alive.
  */
 class Watcher : NotificationListenerService() {
     private lateinit var parts: Parts
 
     /** Android calls us on the main thread; the reading and writing happen here, in order. */
     private val worker: ScheduledExecutorService =
-        Executors.newSingleThreadScheduledExecutor { Thread(it, "josh-os-watch").apply { isDaemon = true } }
+        Executors.newSingleThreadScheduledExecutor { Thread(it, "Kaizen-watch").apply { isDaemon = true } }
 
     /** What was last reported for each notification, so an unchanged re-post is not sent again. */
     private val lastReported = HashMap<String, PhoneEvent>()

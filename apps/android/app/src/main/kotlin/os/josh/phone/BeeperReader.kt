@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
 class BeeperReader(private val parts: Parts) {
     private val app = parts.app
     private val resolver = app.contentResolver
-    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "josh-os-beeper").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "Kaizen-beeper").apply { isDaemon = true } }
     private val previous = mutableMapOf<String, Pair<String, Long>>()
     private var next = 0L
     private var scheduled = false

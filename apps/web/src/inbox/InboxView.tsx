@@ -2,7 +2,7 @@
 // No filters and nothing to set up: the AI in front decides what matters,
 // and what it called low sits folded at the bottom.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { Inbox } from "@josh-os/core";
+import type { Inbox } from "@kaizen/core";
 import { useCollection } from "../sync/react";
 import { ChevronIcon } from "../ui/icons";
 import { inboxPath, showItem, textsPath } from "./actions";

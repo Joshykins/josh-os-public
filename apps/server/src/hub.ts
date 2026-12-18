@@ -7,7 +7,7 @@ import {
   type Op,
   type ServerMessage,
   type StoredDoc,
-} from "@josh-os/core";
+} from "@kaizen/core";
 import type { DocStore, DocWrite } from "./db";
 
 /** How many documents one "changes" message carries at most. */

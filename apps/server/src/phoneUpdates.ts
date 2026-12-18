@@ -81,7 +81,7 @@ export class PhoneUpdates {
       if (!row || !(row.apk instanceof Uint8Array)) return json(404);
       res.writeHead(200, {
         "content-type": mime, "content-length": row.apk.length,
-        "content-disposition": `attachment; filename="Josh-OS-${row.version}.apk"`,
+        "content-disposition": `attachment; filename="Kaizen-${row.version}.apk"`,
       }).end(row.apk);
       return;
     }

@@ -109,7 +109,7 @@ func admin(dir, op string) error {
 	if err := create(invite, invitation{digest(code), time.Now().Add(5 * time.Minute).Unix()}); err != nil {
 		return err
 	}
-	fmt.Printf("One-time Josh OS code, valid for five minutes: %s-%s-%s-%s\n", code[:4], code[4:8], code[8:12], code[12:])
+	fmt.Printf("One-time Kaizen code, valid for five minutes: %s-%s-%s-%s\n", code[:4], code[4:8], code[8:12], code[12:])
 	return nil
 }
 

@@ -1,5 +1,5 @@
 // The only caller is the native Android app. No listener, IPC endpoint, or
-// network path from Josh OS to the Google session or unfiltered messages.
+// network path from Kaizen to the Google session or unfiltered messages.
 package main
 
 import (
@@ -42,7 +42,7 @@ func connect(auth *libgm.AuthData) *connection {
 	ctx, stop := context.WithCancel(context.Background())
 	client := libgm.NewClient(auth, nil, zerolog.Nop(), exhttp.SensibleClientSettings.WithGlobalTimeout(18*time.Second))
 	client.BrowserDetails = proto.CloneOf(client.BrowserDetails)
-	client.BrowserDetails.OS = "Josh OS"
+	client.BrowserDetails.OS = "Kaizen"
 	client.SetPingInterval(15 * time.Minute)
 	c := &connection{client: client, ctx: ctx, stop: stop, Connection: gm.New()}
 	client.SetEventHandler(func(evt any) {
@@ -136,7 +136,7 @@ func run(r request) result {
 }
 
 // FD is a private, already unlinked file opened by Android. No path, URL,
-// key or file descriptor ever comes from the Josh OS server.
+// key or file descriptor ever comes from the Kaizen server.
 func (c *connection) download(ctx context.Context, r request) result {
 	if r.FD < 3 || r.MediaID == "" || len(r.MediaKey) == 0 {
 		return result{Result: gm.Result{State: "invalid"}}
