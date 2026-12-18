@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { webMessages, type WebMessage } from "@josh-os/core";
+import { webMessages, type WebMessage } from "@kaizen/core";
 import { useStore } from "../sync/react";
 import { showToast } from "../notes/actions";
 import { numberKey, type AddressBook } from "./contacts";

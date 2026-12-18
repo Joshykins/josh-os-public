@@ -1,7 +1,7 @@
 // Find anything, from anywhere: Ctrl/Cmd+K. Titles answer at once from
 // this device; matches inside the text follow from the server a moment
 // later. If the server can't be asked, titles are simply all you get.
-import type { Scope } from "@josh-os/core";
+import type { Scope } from "@kaizen/core";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCollection, useStore } from "../sync/react";
 import { reward } from "../ui/feedback";

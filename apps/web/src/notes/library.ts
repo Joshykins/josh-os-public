@@ -1,7 +1,7 @@
 // The library as the notes screens read it, and the small things they
 // remember on this device: which pages are unfolded, which was open last.
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { inWorkspace, type Scope, type Note } from "@josh-os/core";
+import { inWorkspace, type Scope, type Note } from "@kaizen/core";
 import { useCollection, useStore } from "../sync/react";
 import { useLeaving, withoutLeaving } from "./actions";
 import { buildTree, type TreeIndex } from "./model";

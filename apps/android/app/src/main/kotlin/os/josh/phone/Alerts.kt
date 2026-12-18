@@ -42,7 +42,7 @@ object Alerts {
             .putExtra(EXTRA_ITEM, item)
         val notification = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_alert)
-            .setContentTitle(text(command, "title") ?: "josh-os")
+            .setContentTitle(text(command, "title") ?: "Kaizen")
             .setContentText(words)
             .setStyle(Notification.BigTextStyle().bigText(words))
             .setCategory(Notification.CATEGORY_MESSAGE)

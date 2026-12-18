@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 /** Keep direct MMS (including shared RCS copies) current even when no desktop is open. */
 class MmsSync(private val parts: Parts) {
     private val resolver = parts.app.contentResolver
-    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "josh-os-mms").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "Kaizen-mms").apply { isDaemon = true } }
     private val queued = AtomicBoolean()
     private val watching = AtomicBoolean()
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {

@@ -1,10 +1,10 @@
-# One Google Messages inbox across Josh OS
+# One Google Messages inbox across Kaizen
 
 **Assessment · December 16, 2026**
 
 A shared inbox is feasible on an unrooted Pixel. Leave Google Messages as
 the default SMS app with [RCS connected](https://support.google.com/messages/answer/7189714).
-Josh OS uses one paired Google Messages client on the private server. Web,
+Kaizen uses one paired Google Messages client on the private server. Web,
 desktop and Android show the same hosted Texts view. A desktop can be off
 after setup. The server and phone need connectivity for live messaging.
 
@@ -21,7 +21,7 @@ See [setup and verification](google-messages.md#hosted-texts-on-every-device).
 | Send media | One attachment per send, optionally with a caption. Photos, animated GIF files, video, audio, recorded voice and documents use the linked upload path. A voice clip is an audio attachment. No GIF search service is required. |
 | See the transport | The header shows the current route. Individual messages show SMS, MMS or RCS when reported. An accepted request alone proves neither transport nor delivery. |
 | Avoid unapproved SMS | RCS sends request forced RCS and check SIM readiness. A route change stops the send. Carrier sends require explicit confirmation. Check Google's automatic resend setting separately. |
-| Protect privacy | The hosted client sees unfiltered content and sensitive Google session data. Access extends to every signed-in Josh OS view after opt-in. The linked feed stays separate from the regular inbox and AI. The Pixel's selected-contact sync is independent. |
+| Protect privacy | The hosted client sees unfiltered content and sensitive Google session data. Access extends to every signed-in Kaizen view after opt-in. The linked feed stays separate from the regular inbox and AI. The Pixel's selected-contact sync is independent. |
 
 ## Why this route
 
@@ -33,7 +33,7 @@ implements conversation creation, history, sending and reactions. Its
 [send code](https://github.com/mautrix/gmessages/blob/main/pkg/connector/handlematrix.go)
 also supports media, captions and forced RCS. The integration uses the
 [pinned bridge dependency](../apps/messages-bridge/go.mod) already hosted with
-Josh OS. Review [AGPL obligations](https://github.com/mautrix/gmessages/blob/main/LICENSE)
+Kaizen. Review [AGPL obligations](https://github.com/mautrix/gmessages/blob/main/LICENSE)
 before distribution or network use.
 
 This is an unofficial protocol. Google's [published OAuth scopes](https://developers.google.com/identity/protocols/oauth2/scopes)
@@ -41,7 +41,7 @@ do not provide a personal Messages inbox API. Login can require verification
 that the client cannot complete. Google's protocol or account requirements
 can change. The host is a trusted endpoint that can read messages. Google’s
 encryption between messaging endpoints does not independently protect the
-copy displayed in Josh OS.
+copy displayed in Kaizen.
 
 ## Alternatives investigated
 

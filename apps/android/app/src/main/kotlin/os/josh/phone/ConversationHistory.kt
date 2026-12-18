@@ -10,7 +10,7 @@ import java.util.concurrent.Executors
 /** Read one page from Android's shared SMS/MMS thread, independent of the live SMS cursor. */
 class ConversationHistory(private val parts: Parts) {
     private val resolver = parts.app.contentResolver
-    private val worker = Executors.newSingleThreadExecutor { Thread(it, "josh-os-history").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "Kaizen-history").apply { isDaemon = true } }
 
     fun fetch(request: JSONObject, token: String) {
         worker.execute {

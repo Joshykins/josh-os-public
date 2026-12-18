@@ -1,4 +1,4 @@
-import { COLLECTIONS, type BodyOf, type CollectionName, type DocOf, type Focus, type Library, type Note, type Task } from "@josh-os/core";
+import { COLLECTIONS, type BodyOf, type CollectionName, type DocOf, type Focus, type Library, type Note, type Task } from "@kaizen/core";
 import type { DocStore } from "./db";
 
 /**

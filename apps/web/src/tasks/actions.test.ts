@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { pileOf, type Task } from "@josh-os/core";
+import { pileOf, type Task } from "@kaizen/core";
 import { SyncStore } from "../sync/store";
 import {
   addStep,

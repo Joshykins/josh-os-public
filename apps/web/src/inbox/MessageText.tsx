@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { singleEmoji } from "@josh-os/core";
+import { singleEmoji } from "@kaizen/core";
 import { LinkIcon } from "../ui/icons";
 import { mediaUrl } from "./gm/Media";
 

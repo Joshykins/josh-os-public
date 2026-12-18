@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { InboxSchema } from "@josh-os/core";
+import { InboxSchema } from "@kaizen/core";
 import { StoreProvider } from "../sync/react";
 import { SyncStore } from "../sync/store";
 import { InboxRow } from "./InboxRow";

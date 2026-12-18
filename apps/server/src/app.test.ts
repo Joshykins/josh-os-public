@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
-import type { ServerMessage } from "@josh-os/core";
+import type { ServerMessage } from "@kaizen/core";
 import { createApp, type App } from "./app";
 import { BRAND } from "./static";
 import { Auth } from "./auth";
@@ -22,10 +22,10 @@ afterEach(async () => {
 });
 
 async function start(artwork = true): Promise<string> {
-  dir = mkdtempSync(path.join(tmpdir(), "josh-os-app-"));
+  dir = mkdtempSync(path.join(tmpdir(), "Kaizen-app-"));
   const webDir = path.join(dir, "web");
   mkdirSync(path.join(webDir, "assets"), { recursive: true });
-  writeFileSync(path.join(webDir, "index.html"), "<!doctype html><title>josh-os</title>");
+  writeFileSync(path.join(webDir, "index.html"), "<!doctype html><title>Kaizen</title>");
   writeFileSync(path.join(webDir, "build.json"), JSON.stringify({ id: "abc123" }));
   writeFileSync(path.join(webDir, "assets", "app-1a2b.js"), "console.log(1)");
   writeFileSync(path.join(dir, "secret.txt"), "outside the web folder");
@@ -152,11 +152,11 @@ describe("server", () => {
     expect(page.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
     expect(page.headers.get("x-frame-options")).toBe("DENY");
     expect(page.headers.get("referrer-policy")).toBe("no-referrer");
-    expect(await page.text()).toContain("josh-os");
+    expect(await page.text()).toContain("Kaizen");
 
     const route = await fetch(`${base}/notes/abc`);
     expect(route.status).toBe(200);
-    expect(await route.text()).toContain("josh-os");
+    expect(await route.text()).toContain("Kaizen");
 
     const asset = await fetch(`${base}/assets/app-1a2b.js`);
     expect(asset.headers.get("cache-control")).toContain("immutable");

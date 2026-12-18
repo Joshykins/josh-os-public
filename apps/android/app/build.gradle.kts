@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Where the real josh-os lives. Only release builds need it:
+// Where the real Kaizen lives. Only release builds need it:
 //   ./gradlew assembleRelease -Pjoshos.url=https://…
 val serverUrl: String? = providers.gradleProperty("joshos.url").orNull?.trim()?.trimEnd('/')
 
@@ -22,8 +22,8 @@ android {
         applicationId = "os.josh.phone"
         minSdk = 33
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.2.11"
+        versionCode = 15
+        versionName = "0.2.12"
     }
 
     buildFeatures {

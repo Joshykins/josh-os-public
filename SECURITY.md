@@ -1,6 +1,6 @@
 # Running your own instance
 
-Josh OS is a single-owner application. Use a separate server and a fresh volume for
+Kaizen is a single-owner application. Use a separate server and a fresh volume for
 each owner. Anyone who controls the deployment can change the code sent to your
 browser, including the code that opens your vault.
 

@@ -7,7 +7,7 @@ import android.os.Bundle
 /**
  * Where a tap on the urgent alert lands. It has no screen of its own:
  * if the notification the alert was about is still showing, it opens
- * that (the chat itself); otherwise it opens the item in josh-os.
+ * that (the chat itself); otherwise it opens the item in Kaizen.
  *
  * An activity rather than a receiver because Android only lets a
  * notification tap open a screen directly, not by way of the background.

@@ -1,7 +1,7 @@
 // The Notes section: the library down one side, the open page beside it.
 // On a phone the library is the first screen, and slides over the page
 // when asked for.
-import type { Scope } from "@josh-os/core";
+import type { Scope } from "@kaizen/core";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../sync/react";
 import { reward } from "../ui/feedback";

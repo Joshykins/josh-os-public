@@ -13,7 +13,7 @@ if (config.artworkDir) {
 
 app.http.on("error", (error: NodeJS.ErrnoException) => {
   if (error.code === "EADDRINUSE") {
-    console.error(`port ${config.port} is already in use — is another josh-os server running?`);
+    console.error(`port ${config.port} is already in use — is another Kaizen server running?`);
     process.exit(1);
   }
   throw error;
@@ -21,7 +21,7 @@ app.http.on("error", (error: NodeJS.ErrnoException) => {
 
 app.http.listen(config.port, config.host, () => {
   console.log(
-    `josh-os listening on ${config.host}:${config.port} ` +
+    `Kaizen listening on ${config.host}:${config.port} ` +
       `(db: ${config.dbPath}, build: ${config.build}, ${config.production ? "production" : "dev"})`,
   );
 });

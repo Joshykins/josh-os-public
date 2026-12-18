@@ -1,4 +1,4 @@
-import { inWorkspace, linkedNoteIds, type Focus, type Note } from "@josh-os/core";
+import { inWorkspace, linkedNoteIds, type Focus, type Note } from "@kaizen/core";
 import { describe, expect, it } from "vitest";
 import { withoutLeaving } from "./actions";
 import { findBlocks } from "./editor/commands";

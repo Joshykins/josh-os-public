@@ -28,10 +28,10 @@ run(sys.executable, "-m", "synapse.app.homeserver", "--generate-config",
     "-H", domain, "-c", "homeserver.yaml", "--report-stats=no")
 run(binary, "-e", "-c", "config.yaml")
 config = yaml.safe_load(Path("config.yaml").read_text())
-config["network"]["device_meta"]["os"] = "Josh OS"
+config["network"]["device_meta"]["os"] = "Kaizen"
 config["network"]["initial_chat_sync_count"] = 0
 config["bridge"]["permissions"] = {owner: "admin"}
-# Keep Google conversations out of Matrix rooms. Only Josh OS reads them.
+# Keep Google conversations out of Matrix rooms. Only Kaizen reads them.
 config["bridge"]["portal_create_filter"].update(mode="allow", list=[])
 config["bridge"]["personal_filtering_spaces"] = False
 config["homeserver"].update(address="http://127.0.0.1:18008", domain=domain)

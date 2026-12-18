@@ -30,7 +30,7 @@ import java.net.URL
 import kotlin.concurrent.thread
 
 /**
- * The WebView that shows josh-os, set up to behave like a browser tab
+ * The WebView that shows Kaizen, set up to behave like a browser tab
  * that belongs to the app: it stays signed in, opens other sites in the
  * real browser, and can pick files and take photos for uploads.
  *
@@ -184,7 +184,7 @@ class Shell(private val activity: MainActivity) {
         }
 
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
-            // Traffic to josh-os while unpaired may be the user signing in. The cookie only
+            // Traffic to Kaizen while unpaired may be the user signing in. The cookie only
             // arrives with the answer, so the bridge is told now and again a little later.
             if (Parts.of(activity).pairing.token() == null && Server.owns(request.url)) {
                 main.removeCallbacks(nudgeBridge)
@@ -320,7 +320,7 @@ class Shell(private val activity: MainActivity) {
         activity.contentResolver.insert(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, "josh-os-${System.currentTimeMillis()}.jpg")
+                put(MediaStore.Images.Media.DISPLAY_NAME, "kaizen-${System.currentTimeMillis()}.jpg")
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
             },
         )
@@ -351,16 +351,16 @@ class Shell(private val activity: MainActivity) {
                 "const r=[c.top,c.right,c.bottom,c.left].map(parseFloat).join(',');d.remove();return r})()"
 
         /**
-         * Shown when josh-os cannot be reached and the page has no saved
+         * Shown when Kaizen cannot be reached and the page has no saved
          * copy of itself yet. It is a page, not a native screen, and it
          * retries by itself the moment the phone is back online.
          */
         val OFFLINE_PAGE = """
             <!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
-            <body style="margin:0;height:100vh;display:grid;place-items:center;background:#08090a;color:#f7f7f5;font:16px system-ui">
+            <body style="margin:0;height:100vh;display:grid;place-items:center;background:#101818;color:#f4ead5;font:16px system-ui">
             <div style="text-align:center;padding:24px">
-            <p>Can't reach Josh OS.</p>
-            <a href="${Server.URL}" style="color:#39cef2">Try again</a>
+            <p>Can't reach Kaizen.</p>
+            <a href="${Server.URL}" style="color:#e1b969">Try again</a>
             </div>
             <script>addEventListener("online", () => location.replace("${Server.URL}"))</script>
         """.trimIndent()

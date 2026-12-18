@@ -4,7 +4,7 @@ import { InboxBadge, InboxView } from "./inbox/InboxView";
 import { readInboxRoute } from "./inbox/model";
 import { QuickFind, ToastView } from "./notes/QuickFind";
 import { WorkspaceSwitch } from "./ui/WorkspaceSwitch";
-import { brandRoot, noteWorkspaces, workspaceIds, type Scope } from "@josh-os/core";
+import { brandRoot, noteWorkspaces, workspaceIds, type Scope } from "@kaizen/core";
 import { notePath } from "./notes/actions";
 import { Wordmark, ThemeSwitch } from "./ui/Brand";
 import "@fontsource/barlow-semi-condensed/latin-600.css";
@@ -171,7 +171,7 @@ function Shell() {
     <div className="app" data-section={view} data-workspace={scoped ? scope : undefined}
       style={scoped && scope === "studio" ? { "--terrain": `url("${brandRoot(BUILD_ID)}terrain.png")` } as CSSProperties : undefined}>
       <header className="topbar">
-        <a className="brand-link" href="#/home" aria-label="Josh OS home"><Wordmark /></a>
+        <a className="brand-link" href="#/home" aria-label="Kaizen home"><Wordmark /></a>
         {view !== "vault" && <SyncPill />}
         {scoped && <WorkspaceSwitch scope={scope} select={selectWorkspace} />}
         <ThemeSwitch />

@@ -1,11 +1,11 @@
-# josh-os for Android
+# Kaizen for Android
 
-The phone's side of josh-os. It does three things:
+The phone's side of Kaizen. It does three things:
 
-1. **Shows josh-os**, full screen. The whole screen is the web app in a WebView, so anything
+1. **Shows Kaizen**, full screen. The whole screen is the web app in a WebView, so anything
    you change in `apps/web` reaches the phone when the server is deployed. No new app needed.
-2. **Tells josh-os what the phone sees**: notifications and text messages go to the inbox.
-3. **Does what josh-os asks**: send a reply you approved, send a text, clear a notification
+2. **Tells Kaizen what the phone sees**: notifications and text messages go to the inbox.
+3. **Does what Kaizen asks**: send a reply you approved, send a text, clear a notification
    you dealt with elsewhere, and buzz for the rare thing an AI judged urgent. That alert is
    the only time the app makes a sound.
 
@@ -15,7 +15,7 @@ See [Google Messages](../../docs/google-messages.md) for private bridge pairing 
 The first time it opens, it shows one button for each thing Android
 will not hand over without a yes (seeing notifications, texts, alerts, staying connected).
 Each button disappears once granted, and the screen with the last one. After that you sign
-in to josh-os on the page as usual, and the phone pairs itself a second later.
+in to Kaizen on the page as usual, and the phone pairs itself a second later.
 
 ## Linked Google Messages chats
 
@@ -69,13 +69,13 @@ cd apps/android
 For an existing Pixel install, open `/phone-update` on your own HTTPS server
 in Chrome on the phone. Sign in if needed, download the signed APK and open it.
 If prompted, temporarily allow Chrome to install apps from this source. Choose **Update**
-for the existing Josh OS app. Cancel if Android offers a fresh install or reports a
+for the existing Kaizen app. Cancel if Android offers a fresh install or reports a
 signer mismatch. Keep Play Protect on. Revoke Chrome’s temporary access under
 **Settings → Apps → Special app access → Install unknown apps**.
 
-Open Josh OS. The Beeper read prompt is separate. To opt in, tap **Enable updates**,
-then enable **Allow from this source** specifically for Josh OS and go back. This
-is Android’s per-app install access. Josh OS only requests a newer, same-signer
+Open Kaizen. The Beeper read prompt is separate. To opt in, tap **Enable updates**,
+then enable **Allow from this source** specifically for Kaizen and go back. This
+is Android’s per-app install access. Kaizen only requests a newer, same-signer
 copy of itself. Long-press the launcher icon → **App updates** to retry or turn
 it off, and revoke that source access in Settings. The app still works without
 opting in. Use the signed-in page for manual updates.
@@ -84,7 +84,7 @@ Updates work on mobile data or Wi-Fi with debugging off. The app waits until it 
 the background. Android may require confirmation, delay a background install or block
 one under device policy. Tap the quiet confirmation notification if it appears.
 If you dismiss or decline it, long-press → **App updates → Check again** and leave the
-app in the background. If necessary, open Josh OS to restore the paired connection.
+app in the background. If necessary, open Kaizen to restore the paired connection.
 Never uninstall or bypass an Android security block.
 
 For a native release, increase both Android versions, test and land the changes on
@@ -116,7 +116,7 @@ immutable. See the [protocol](../../docs/phone.md#native-updates-over-https).
 
 ### Updating over a local connection
 
-From the repo root run `pnpm phone` with one authorized phone connected and Josh OS already installed. It runs the
+From the repo root run `pnpm phone` with one authorized phone connected and Kaizen already installed. It runs the
 Android tests, signs the release for the desktop app’s server and updates in place.
 It supports macOS and WSL with Windows platform-tools on PATH. Set `ANDROID_SERIAL`
 to choose between devices. Keep the same signing certificate on both machines.
@@ -132,7 +132,7 @@ Contacts, messaging, and normal web app updates work over the internet without A
 
 ### The test version
 
-It is called **Josh OS (test)** and can sit beside the real one. It talks to
+It is called **Kaizen (test)** and can sit beside the real one. It talks to
 `http://localhost:4477`, which is this computer once you run:
 
 ```sh
@@ -146,12 +146,12 @@ PORT=4477 JOSH_OS_DB="$(mktemp -d)/t.db" JOSH_OS_WEB=apps/web/dist node apps/ser
 Useful while testing:
 
 ```sh
-adb logcat -s josh-os                                          # what the app is doing (never what a notification said)
+adb logcat -s Kaizen                                          # what the app is doing (never what a notification said)
 adb shell cmd notification post -t "Title" some-tag "Hello"    # a test notification
 adb emu sms send 5551234567 "Hello"                            # a test text (emulator only)
 ```
 
-The launcher, themed launcher, and notification resources come from the same J mark as the web and desktop icons. After changing `apps/web/public/icon.svg`, run `pnpm icons` at the repository root and commit the generated resources.
+The launcher, themed launcher, and notification resources come from the same 改 seal as the web and desktop icons. After changing `apps/web/public/icon.svg`, run `pnpm icons` at the repository root and commit the generated resources.
 
 ### The real version
 
@@ -159,7 +159,7 @@ The server's address is fixed when the app is built. A release build refuses to 
 without it:
 
 ```sh
-./gradlew installRelease -Pjoshos.url=https://your-josh-os.example
+./gradlew installRelease -Pjoshos.url=https://your-kaizen.example
 ```
 
 The real version only talks https.
@@ -189,10 +189,10 @@ All in `app/src/main/kotlin/os/josh/phone/`.
 | File | What it does |
 | --- | --- |
 | `MainActivity.kt` | The only screen. Holds the WebView edge to edge, shrinks it when the keyboard opens, makes Back go back in the page, and shows the first-run permission buttons. |
-| `Shell.kt` | Sets up the WebView: stays signed in, opens other sites in the browser, picks files and takes photos for uploads, shows a small "can't reach josh-os" page when offline. |
+| `Shell.kt` | Sets up the WebView: stays signed in, opens other sites in the browser, picks files and takes photos for uploads, shows a small "can't reach Kaizen" page when offline. |
 | `WebMedia.kt`, `MediaDownloads.kt` | Check origins and media requests, then save chat attachments to a chosen document. |
 | `Permissions.kt` | The four things Android needs a yes for, and how to ask for each. |
-| `AlertTap.kt` | Where a tap on the urgent alert lands: opens the chat it was about, or the item in josh-os. |
+| `AlertTap.kt` | Where a tap on the urgent alert lands: opens the chat it was about, or the item in Kaizen. |
 
 **Seeing things**
 
@@ -204,7 +204,7 @@ All in `app/src/main/kotlin/os/josh/phone/`.
 | `Privacy.kt` | The filter. Decides what must never leave the phone. No Android code in it, so it is tested on its own. |
 | `PhoneEvent.kt` | The shape of one thing reported to the server. |
 
-**Talking to josh-os**
+**Talking to Kaizen**
 
 | File | What it does |
 | --- | --- |
@@ -236,7 +236,7 @@ All in `app/src/main/kotlin/os/josh/phone/`.
 
 - **RCS chats without a bridge** sync when Google Messages stores a shared MMS copy and Android allows
   this app to read it. See `docs/phone.md` for the separate restricted-message setting.
-  Private-only chats may have notification previews. Josh OS sends via SMS and MMS.
+  Private-only chats may have notification previews. Kaizen sends via SMS and MMS.
 - **Conversation history** includes 30 days of recent one-to-one MMS for saved contacts
   and older SMS/MMS pages when requested. Pictures, GIFs, video and audio are fetched
   on demand from the online phone, up to 32 MiB each. Group threads are excluded.

@@ -1,4 +1,4 @@
-import { isOpenInbox, toOps, type Change, type Inbox } from "@josh-os/core";
+import { isOpenInbox, toOps, type Change, type Inbox } from "@kaizen/core";
 import type { SyncHub } from "./hub";
 import type { InboxReader } from "./inboxReader";
 

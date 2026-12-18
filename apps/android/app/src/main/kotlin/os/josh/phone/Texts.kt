@@ -31,7 +31,7 @@ class Texts(private val parts: Parts) {
     private val store = parts.store
 
     /** One thread, so two scans never run over each other. */
-    private val worker = Executors.newSingleThreadExecutor { Thread(it, "josh-os-texts").apply { isDaemon = true } }
+    private val worker = Executors.newSingleThreadExecutor { Thread(it, "Kaizen-texts").apply { isDaemon = true } }
     private val watching = AtomicBoolean(false)
     private val scanQueued = AtomicBoolean(false)
     private val main = Handler(Looper.getMainLooper())

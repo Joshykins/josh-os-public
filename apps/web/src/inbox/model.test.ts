@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { InboxSchema, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Inbox } from "@kaizen/core";
 import {
   answerItemOf,
   bodyOf,

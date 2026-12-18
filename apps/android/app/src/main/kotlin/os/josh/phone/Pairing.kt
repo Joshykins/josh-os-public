@@ -9,7 +9,7 @@ import java.util.UUID
 /**
  * How the phone gets a token of its own, with nothing for the user to do.
  *
- * Signing in on the josh-os page (inside this app) leaves a session
+ * Signing in on the Kaizen page (inside this app) leaves a session
  * cookie in the WebView. That cookie is shown to the server once, in
  * exchange for a device token; the token is what every later call
  * carries. The owner's secret is never seen here, and the cookie is

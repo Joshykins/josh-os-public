@@ -4,18 +4,8 @@ import { MoonIcon, SunIcon } from "./icons";
 export function Wordmark() {
   return (
     <span className="wordmark">
-      <svg aria-hidden viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="signalInk" x1="0" y1=".32" x2="1" y2=".68">
-            <stop stopColor="#48E5AC" />
-            <stop offset=".52" stopColor="#39CEF2" />
-            <stop offset="1" stopColor="#6695FF" />
-          </linearGradient>
-        </defs>
-        <path fill="currentColor" d="M25 4H62L47 45Q41 60 25 60H3L8 46H25Q31 46 34 39L41.6 18H20Z" />
-        <path className="j-accent" d="M7 4H20L15 18H2Z" />
-      </svg>
-      <span>Josh <span>OS</span></span>
+      <img src="/icon.svg?v=3" alt="" width="32" height="32" />
+      <span>Kaizen</span>
     </span>
   );
 }
@@ -25,7 +15,7 @@ export function ThemeSwitch() {
   useLayoutEffect(() => {
     const theme = light ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f7f7f5" : "#08090a");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f4ead5" : "#101818");
     try {
       localStorage.setItem("josh-os:theme", theme);
     } catch {

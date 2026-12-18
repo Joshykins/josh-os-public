@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { Inbox } from "@josh-os/core";
+import type { Inbox } from "@kaizen/core";
 import { SECRET, startTestApp, type TestApp } from "./testing";
 
 let t: TestApp;

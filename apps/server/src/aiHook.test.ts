@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { InboxSchema, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Inbox } from "@kaizen/core";
 import { AiHook, MIN_GAP_MS, signBody } from "./aiHook";
 
 const URL = "https://t3.example/hooks/abc";

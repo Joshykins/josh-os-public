@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { DownloadIcon, ExpandIcon } from "../../../ui/icons";
-import { FACTION_POSTER as original, FACTION_PREVIEW as preview } from "@josh-os/core";
+import { FACTION_POSTER as original, FACTION_PREVIEW as preview } from "@kaizen/core";
 
 const alt = "Studio poster.";
 

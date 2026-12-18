@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { Inbox } from "@josh-os/core";
+import type { Inbox } from "@kaizen/core";
 import { wantedCommands } from "./phoneCommands";
 import { startTestApp, type TestApp } from "./testing";
 

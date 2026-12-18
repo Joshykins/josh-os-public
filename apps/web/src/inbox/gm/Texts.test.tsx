@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { InboxSchema, type Inbox } from "@josh-os/core";
+import { InboxSchema, type Inbox } from "@kaizen/core";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -286,7 +286,7 @@ describe("Texts", () => {
     expect(find(".gm-pair").textContent).toContain("existing Google Messages login");
     expect(posted("pair")).toEqual([]);
     expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/chats"))).toBe(false);
-    await click("Enable all chats in Josh OS");
+    await click("Enable all chats in Kaizen");
     expect(posted("pair")).toEqual([{}]);
     expect(find(".gm-manage a").getAttribute("href")).toBe(pixelPath);
     expect(find(".ib-who")).toBeTruthy();

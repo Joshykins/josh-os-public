@@ -39,7 +39,7 @@ function proxy(ws: boolean): ProxyOptions {
  */
 function shellFiles(buildId: string): Plugin {
   return {
-    name: "josh-os-shell-files",
+    name: "kaizen-shell-files",
     apply: "build",
     generateBundle() {
       this.emitFile({ type: "asset", fileName: "build.json", source: JSON.stringify({ id: buildId }) });
@@ -53,18 +53,22 @@ function shellFiles(buildId: string): Plugin {
       }
       const manifest = JSON.parse(files[0]![1].toString());
       manifest.externally_connectable.matches = [origin + "/*"];
-      this.emitFile({ type: "asset", fileName: "josh-os-messages.zip",
-        source: zipSync({ ...Object.fromEntries(files), "manifest.json": Buffer.from(JSON.stringify(manifest)) }, { mtime: new Date(2020, 0, 1) }) });
+      const source = zipSync({ ...Object.fromEntries(files), "manifest.json": Buffer.from(JSON.stringify(manifest)) },
+        { mtime: new Date(2020, 0, 1) });
+      // Keep the previous URL working for existing setup instructions.
+      for (const fileName of ["kaizen-messages.zip", "josh-os-messages.zip"]) {
+        this.emitFile({ type: "asset", fileName, source });
+      }
     },
   };
 }
 
 function serviceWorker(buildId: string): string {
-  return `// josh-os service worker, build ${buildId}.
+  return `// Kaizen service worker, build ${buildId}.
 // The page itself is always fetched fresh (so a deploy shows at once) and
 // falls back to the saved copy offline. Hashed assets never change, so
 // they're served from the saved copy first.
-const CACHE = "josh-os-${buildId}";
+const CACHE = "kaizen-${buildId}";
 
 self.addEventListener("install", () => self.skipWaiting());
 

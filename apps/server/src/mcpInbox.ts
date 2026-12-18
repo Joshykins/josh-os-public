@@ -10,7 +10,7 @@ import {
   type Change,
   type Inbox,
   type Origin,
-} from "@josh-os/core";
+} from "@kaizen/core";
 import type { Identity } from "./identities";
 import type { InboxReader } from "./inboxReader";
 

@@ -9,7 +9,7 @@ import { direct, googleAccount, snapshot } from "./match.mjs";
 
 const origin = process.env.JOSH_OS_URL;
 if (!origin?.startsWith("https://") || URL.parse(origin)?.origin !== origin) {
-  throw Error("Set JOSH_OS_URL to the HTTPS origin of your own Josh OS server.");
+  throw Error("Set JOSH_OS_URL to the HTTPS origin of your own Kaizen server.");
 }
 const endpoint = origin + "/api/phone/beeper";
 const once = process.argv.includes("--once");

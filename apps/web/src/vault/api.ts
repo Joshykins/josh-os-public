@@ -1,4 +1,4 @@
-import { VAULT_LIMIT, VaultSnapshotSchema, type VaultSnapshot, type VaultWrite } from "@josh-os/core";
+import { VAULT_LIMIT, VaultSnapshotSchema, type VaultSnapshot, type VaultWrite } from "@kaizen/core";
 import { encrypt, newWriteToken, writeHash, type Unlocked } from "./crypto";
 
 export class VaultError extends Error {}
@@ -12,7 +12,7 @@ async function request(body?: VaultWrite) {
   });
   if (response.status === 409) throw new VaultError("Another device saved changes. Lock and unlock to load them before editing again.");
   if (response.status === 403) throw new VaultError("Access denied. Reopen Vault and unlock again.");
-  if (response.status === 401) throw new VaultError("Sign in to Josh OS again.");
+  if (response.status === 401) throw new VaultError("Sign in to Kaizen again.");
   if (!response.ok) throw new VaultError("Vault unavailable. Check your connection and try again.");
   return response.json();
 }

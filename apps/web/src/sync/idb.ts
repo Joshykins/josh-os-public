@@ -1,4 +1,4 @@
-import type { Op, StoredDoc } from "@josh-os/core";
+import type { Op, StoredDoc } from "@kaizen/core";
 import type { Persistence, Snapshot } from "./store";
 
 const DB_NAME = "josh-os";
@@ -59,7 +59,7 @@ export async function openLocalCopy(): Promise<{ snapshot: Snapshot; persistence
     queuedOutbox = null;
     queuedMeta = null;
     clearFirst = false;
-    tx.onerror = () => console.warn("josh-os: saving the local copy failed", tx.error);
+    tx.onerror = () => console.warn("Kaizen: saving the local copy failed", tx.error);
   }
 
   function schedule(): void {

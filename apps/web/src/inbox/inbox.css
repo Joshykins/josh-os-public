@@ -66,8 +66,9 @@
   height: 17px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--signal);
-  color: var(--accent-ink);
+  background: var(--seal);
+  color: #fff;
+  font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 700;
   line-height: 17px;

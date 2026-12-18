@@ -2,7 +2,7 @@
 // read and write in. A message written here goes out the same way an
 // approved reply does: the phone sends it and says when it has.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { singleEmoji, hasPendingDraft, isOpenInbox, type Inbox, type TextThread, type ThreadMessage } from "@josh-os/core";
+import { singleEmoji, hasPendingDraft, isOpenInbox, type Inbox, type TextThread, type ThreadMessage } from "@kaizen/core";
 import { useDismiss } from "../notes/float";
 import { showToast } from "../notes/actions";
 import { useStore } from "../sync/react";

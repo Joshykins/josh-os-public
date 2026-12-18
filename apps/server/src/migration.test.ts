@@ -378,11 +378,11 @@ describe("migration", () => {
     expect(() => migrate({ from, to: from })).toThrow(/same file/);
     // The new app's own database is not an old one.
     migrate({ from, to });
-    expect(() => migrate({ from: to, to: path.join(dir, "third.db") })).toThrow(/not an old josh-os database/);
+    expect(() => migrate({ from: to, to: path.join(dir, "third.db") })).toThrow(/not a legacy database/);
     expect(existsSync(path.join(dir, "third.db"))).toBe(false);
 
     makeOldDb("just a string");
-    expect(() => migrate({ from, to: path.join(dir, "fourth.db") })).toThrow(/not a josh-os save/);
+    expect(() => migrate({ from, to: path.join(dir, "fourth.db") })).toThrow(/not a legacy save/);
     expect(existsSync(path.join(dir, "fourth.db"))).toBe(false);
   });
 

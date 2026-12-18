@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { toOps, type Change } from "@josh-os/core";
+import { toOps, type Change } from "@kaizen/core";
 import { createApp, type App } from "./app";
 import { loadConfig } from "./config";
 

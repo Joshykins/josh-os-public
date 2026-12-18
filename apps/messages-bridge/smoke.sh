@@ -57,7 +57,7 @@ def request(url, token=None, body=None, expected=200):
             raise RuntimeError(f"Unexpected status {response.status}")
         return json.load(response)
 
-# Only the local Josh OS server should be able to reach this listener.
+# Only the local Kaizen server should be able to reach this listener.
 path = home / "phone" / "linked" / "linked.sock"
 assert path.is_socket() and path.stat().st_mode & 0o777 == 0o600
 for method, route, expected in [("GET","status",200), ("POST","pair",503), ("GET","chats",503)]:

@@ -3,11 +3,11 @@ import { formatReport, migrate, MigrationRefused, type MigrateOptions } from "./
 
 // The migration as a command:
 //
-//   pnpm --filter @josh-os/server migrate -- --from <old.db> --to <new.db>
+//   pnpm --filter @kaizen/server migrate -- --from <old.db> --to <new.db>
 //   node migrate.js --from /data/josh-os.db --to /data/josh-os-v2.db     (in the container)
 //
 // Stop the server first. The old database is only read.
-const USAGE = `Brings the old josh-os database into this one.
+const USAGE = `Brings the legacy database into this one.
 
   --from <file>        the old app's database (only ever read)
   --to <file>          this app's database (made if missing)

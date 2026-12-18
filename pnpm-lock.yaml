@@ -14,7 +14,7 @@ importers:
 
   apps/server:
     dependencies:
-      '@josh-os/core':
+      '@kaizen/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@modelcontextprotocol/sdk':
@@ -63,7 +63,7 @@ importers:
       '@fontsource/barlow-semi-condensed':
         specifier: ^5.3.1
         version: 5.3.1
-      '@josh-os/core':
+      '@kaizen/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@phosphor-icons/core':

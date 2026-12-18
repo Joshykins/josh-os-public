@@ -6,7 +6,7 @@ import { Extension, type Editor, type Range } from "@tiptap/core";
 import Placeholder from "@tiptap/extension-placeholder";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
-import { NOTE_HREF } from "@josh-os/core";
+import { NOTE_HREF } from "@kaizen/core";
 import { useStore } from "../../sync/react";
 import { newRecipe } from "../../tasks/actions";
 import { reward } from "../../ui/feedback";

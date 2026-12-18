@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { VAULT_LIMIT, VaultEnvelopeSchema, type Scope, type VaultEnvelope, type VaultSnapshot } from "@josh-os/core";
+import { VAULT_LIMIT, VaultEnvelopeSchema, type Scope, type VaultEnvelope, type VaultSnapshot } from "@kaizen/core";
 import { LockIcon, VaultIcon } from "../ui/icons";
 import { loadVault, saveVault, VaultError } from "./api";
 import { createVault, unlock, type Unlocked } from "./crypto";
@@ -43,7 +43,7 @@ function Entry({ saved, enter }: { saved: VaultSnapshot | null; enter: (session:
       if (file.size > VAULT_LIMIT + 1024) throw new Error();
       setBackup(VaultEnvelopeSchema.parse(JSON.parse(await file.text())));
     } catch {
-      setError("Choose a valid encrypted Josh OS backup.");
+      setError("Choose a valid encrypted Kaizen backup.");
     } finally { setBusy(false); }
   }
 
@@ -143,7 +143,7 @@ function VaultSession({ scope, lock, notify }: { scope: Scope; lock: () => void;
 
   useEffect(() => {
     if (window.self !== window.top) {
-      setError("Open Josh OS directly to use Vault.");
+      setError("Open Kaizen directly to use Vault.");
       return;
     }
     if (!crypto.subtle) {
@@ -195,7 +195,7 @@ function VaultSession({ scope, lock, notify }: { scope: Scope; lock: () => void;
   }} />;
   if (session.code) return (
     <Gate title="Save your recovery code">
-      <p>Store this code separately from Josh OS. It can unlock every workspace and won’t be shown again.</p>
+      <p>Store this code separately from Kaizen. It can unlock every workspace and won’t be shown again.</p>
       <div className="vault-code"><code>{session.code}</code><Copy value={session.code} label="recovery code" /></div>
       <button className="btn btn-primary btn-wide" onClick={() => setSession({ ...session, code: undefined })}>I’ve saved my code</button>
     </Gate>

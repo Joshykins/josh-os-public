@@ -1,5 +1,5 @@
 {
-  "name": "@josh-os/web",
+  "name": "@kaizen/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "@exis9/jdecked-twemoji": "17.0.3",
     "@fontsource-variable/geist": "^5.2.6",
     "@fontsource/barlow-semi-condensed": "^5.3.1",
-    "@josh-os/core": "workspace:*",
+    "@kaizen/core": "workspace:*",
     "@phosphor-icons/core": "^2.1.1",
     "@tiptap/core": "^2.27.3",
     "@tiptap/extension-bubble-menu": "^2.27.3",

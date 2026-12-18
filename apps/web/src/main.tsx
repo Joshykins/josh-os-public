@@ -19,7 +19,7 @@ async function boot(): Promise<void> {
     store.hydrate(snapshot);
   } catch (error) {
     // Local storage unavailable (some private windows): work from the server alone.
-    console.warn("josh-os: no local copy on this device", error);
+    console.warn("Kaizen: no local copy on this device", error);
     store = new SyncStore(noPersistence);
   }
 

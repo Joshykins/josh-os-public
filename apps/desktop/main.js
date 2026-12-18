@@ -1,4 +1,4 @@
-// josh-os on the desktop: one window showing the hosted app.
+// Kaizen on the desktop: one window showing the hosted app.
 //
 // Everything you see comes from the server, so a deploy reaches this app the
 // same way it reaches the browser and the phone. This file only makes the
@@ -9,18 +9,22 @@ const { app, BrowserWindow, shell, session } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 
+// Keep existing sessions, local edits and window placement across the rename.
+app.setPath("userData", path.join(app.getPath("appData"), "josh-os"));
+app.setPath("sessionData", app.getPath("userData"));
+
 // Keep each installation's origin outside the distributed application.
 const config = path.join(app.getPath("home"), ".config", "josh-os", "origin");
 const SERVER = process.env.JOSH_OS_URL || (fs.existsSync(config) ? fs.readFileSync(config, "utf8").trim() : "");
 const target = URL.parse(SERVER);
 if (!target || target.protocol !== "https:" || target.origin !== SERVER) {
-  require("electron").dialog.showErrorBox("Set up Josh OS",
-    "Set JOSH_OS_URL or save your HTTPS origin (such as https://josh.example) in " + config + " and reopen Josh OS.");
+  require("electron").dialog.showErrorBox("Set up Kaizen",
+    "Set JOSH_OS_URL or save your HTTPS origin (such as https://kaizen.example) in " + config + " and reopen Kaizen.");
   app.exit(1);
   return;
 }
 const ORIGIN = target.origin;
-const NIGHT = "#08090a"; // Match the launch surface while the page loads.
+const NIGHT = "#101818"; // Match the launch surface while the page loads.
 
 /** @type {BrowserWindow | null} */
 let win = null;
@@ -73,7 +77,7 @@ function showOffline(contents, failedUrl) {
   void contents.loadFile(path.join(__dirname, "offline.html"), { query: { to } });
 }
 
-/** Rules shared by the main window and any josh-os page it opens in a window of its own. */
+/** Rules shared by the main window and any Kaizen page it opens in a window of its own. */
 function behave(contents) {
   contents.on("will-navigate", (event, url) => {
     if (ours(url)) return;
@@ -110,7 +114,7 @@ function open() {
     height: bounds.height,
     minWidth: 420,
     minHeight: 480,
-    title: "josh-os",
+    title: "Kaizen",
     backgroundColor: NIGHT,
     show: false,
     autoHideMenuBar: true, // Windows: the menu stays reachable with Alt
@@ -148,7 +152,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(() => {
-    // josh-os may notify, read and write the clipboard, use the camera for photos,
+    // Kaizen may notify, read and write the clipboard, use the camera for photos,
     // and go full screen. Nothing else, and nothing for any other site.
     const allowed = new Set(["notifications", "clipboard-read", "clipboard-sanitized-write", "media", "fullscreen"]);
     session.defaultSession.setPermissionRequestHandler((contents, permission, decide) => {

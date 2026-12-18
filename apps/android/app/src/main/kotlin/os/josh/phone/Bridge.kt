@@ -10,7 +10,7 @@ import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * The connection to josh-os: one thread sends what the phone has seen,
+ * The connection to Kaizen: one thread sends what the phone has seen,
  * another keeps one request open asking "anything for me?".
  *
  * Two threads because the question is held open for up to 25 seconds,
@@ -36,8 +36,8 @@ class Bridge(private val parts: Parts) {
         network?.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) = nudge()
         })
-        Thread(::sendLoop, "josh-os-send").apply { isDaemon = true }.start()
-        Thread(::askLoop, "josh-os-ask").apply { isDaemon = true }.start()
+        Thread(::sendLoop, "Kaizen-send").apply { isDaemon = true }.start()
+        Thread(::askLoop, "Kaizen-ask").apply { isDaemon = true }.start()
     }
 
     /** Something changed: an event was queued, a command finished, the page signed in. */

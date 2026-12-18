@@ -3,14 +3,14 @@ package os.josh.phone
 import android.content.Context
 import android.net.Uri
 
-/** One word for every log line, so `adb logcat -s josh-os` shows the app and nothing else. */
-const val TAG = "josh-os"
+/** One word for every log line, so `adb logcat -s Kaizen` shows the app and nothing else. */
+const val TAG = "Kaizen"
 
-/** Where josh-os lives. Set when the app is built (see app/build.gradle.kts); never asked of the user. */
+/** Where Kaizen lives. Set when the app is built (see app/build.gradle.kts); never asked of the user. */
 object Server {
     val URL: String = BuildConfig.SERVER_URL
 
-    /** True for an address on josh-os itself; anything else belongs in the browser. */
+    /** True for an address on Kaizen itself; anything else belongs in the browser. */
     fun owns(uri: Uri): Boolean {
         val home = Uri.parse(URL)
         return uri.scheme == home.scheme && uri.host == home.host && uri.port == home.port

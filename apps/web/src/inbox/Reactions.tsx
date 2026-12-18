@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { showToast } from "../notes/actions";
 import { EmojiButton } from "./EmojiPicker";
-import type { ThreadMessage } from "@josh-os/core";
+import type { ThreadMessage } from "@kaizen/core";
 import { timeOf } from "./model";
 
 export function Reactions({ line, unlink }: { line: ThreadMessage; unlink?: (id: string) => void }) {
@@ -13,7 +13,7 @@ export function Reactions({ line, unlink }: { line: ThreadMessage; unlink?: (id:
         `${who} reacted ${reaction.emoji}` + (reaction.at ? ` at ${timeOf(reaction.at)}` : " in Google Messages");
       return reaction.manual && unlink ?
         <button key={reaction.source} type="button" className="ib-reaction"
-          aria-label={label + ". Restore as a separate message in Josh OS"} title={label + " · Unlink in Josh OS"}
+          aria-label={label + ". Restore as a separate message in Kaizen"} title={label + " · Unlink in Kaizen"}
           onClick={() => unlink(reaction.source)}>{reaction.emoji}</button> :
         <span key={reaction.source} className="ib-reaction" role="img" aria-label={label} title={label}>{reaction.emoji}</span>;
     })}

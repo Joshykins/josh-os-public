@@ -1,4 +1,4 @@
-import { InboxSchema } from "@josh-os/core";
+import { InboxSchema } from "@kaizen/core";
 import { expect, it } from "vitest";
 import { conversations, MESSAGES } from "./history";
 

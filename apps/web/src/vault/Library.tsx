@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { WORKSPACES, workspaceIds, type Scope, type VaultEnvelope, type Workspace } from "@josh-os/core";
+import { WORKSPACES, workspaceIds, type Scope, type VaultEnvelope, type Workspace } from "@kaizen/core";
 import { CheckIcon, CopyIcon, DownloadIcon, LockIcon, NotesIcon, PencilIcon, PlusIcon, SearchIcon, TrashIcon, VaultIcon } from "../ui/icons";
 import { VaultError } from "./api";
 import { generatePassword } from "./crypto";
@@ -27,7 +27,7 @@ export function Copy({ value, label }: { value: string; label: string }) {
 function backup(envelope: VaultEnvelope) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([JSON.stringify(envelope)], { type: "application/json" }));
-  link.download = `josh-os-vault-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `kaizen-vault-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
 }

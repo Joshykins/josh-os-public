@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { needsTriage, type Inbox } from "@josh-os/core";
+import { needsTriage, type Inbox } from "@kaizen/core";
 
 /**
  * Pokes the AI when something new lands in the inbox. The AI does not
@@ -97,7 +97,7 @@ export class AiHook {
     });
     const headers: Record<string, string> = {
       "content-type": "application/json",
-      "user-agent": "josh-os",
+      "user-agent": "kaizen",
       "x-josh-os-event": "inbox.new",
       "x-josh-os-timestamp": String(at),
     };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyOp, InboxSchema, type Change, type Inbox, type Origin } from "@josh-os/core";
+import { applyOp, InboxSchema, type Change, type Inbox, type Origin } from "@kaizen/core";
 import { staleInbox } from "./inboxUpkeep";
 import { wantedCommands } from "./phoneCommands";
 import { eventChanges } from "./phoneEvents";

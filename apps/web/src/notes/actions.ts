@@ -1,7 +1,7 @@
 // What the notes screens do to the library: open a page, make one, move
 // one, remove one (with a moment to take it back).
 import { useSyncExternalStore } from "react";
-import { inWorkspace, newId, type Scope, type Note, type Origin } from "@josh-os/core";
+import { inWorkspace, newId, type Scope, type Note, type Origin } from "@kaizen/core";
 import type { SyncStore } from "../sync/store";
 import { buildTree, displayTitle, planRemove, sortForNew, type NotePatch } from "./model";
 

@@ -1,7 +1,7 @@
 // One page: where it sits, its icon and title, and its text.
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { BRAND_SECTIONS, type Note } from "@josh-os/core";
+import { BRAND_SECTIONS, type Note } from "@kaizen/core";
 import { useDoc, useStore, useWatch } from "../sync/react";
 import { watchGuideBuild } from "../update";
 import { reward } from "../ui/feedback";

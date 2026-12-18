@@ -1,13 +1,16 @@
-# josh-os
+# Kaizen
 
 A self-hosted dashboard for notes, tasks, an encrypted vault and an inbox shared
 across your devices. Android notifications, messaging and AI tools are optional.
 
-This repository contains occasional snapshots of Josh OS. Each installation needs
+This repository contains occasional snapshots of Kaizen. Each installation needs
 its own server, data and credentials. Start with a fresh database. The Studio and
 Work workspace identifiers differ from the original personal deployment.
 
 See [Google Messages](docs/google-messages.md) for shared Texts, new numbers, groups, media and optional Pixel contact sync.
+
+Existing installations keep their server address, `JOSH_OS_*` settings, database
+paths and device storage. Update the apps in place to keep your sessions and offline edits.
 
 ## Run it
 
@@ -72,7 +75,7 @@ The old app's database is read, never written. Notes, tasks, focuses, files, sha
 tokens come across.
 
 ```sh
-pnpm --filter @josh-os/server migrate -- --from <old.db> --to <new.db>
+pnpm --filter @kaizen/server migrate -- --from <old.db> --to <new.db>
 node migrate.js --from /data/josh-os.db --to /data/josh-os-v2.db     # in the container
 ```
 
@@ -89,9 +92,9 @@ Inbox and global note search still span the whole account.
   in All workspaces default to Personal. Move a top-level page from its menu to move
   its descendants too. Note workspaces are filters. Sharing and AI access stay the same.
 - Open `#/vault` over HTTPS or localhost. Set a separate master password of at least
-  15 characters. Save the one-time recovery code outside Josh OS. Either credential
+  15 characters. Save the one-time recovery code outside Kaizen. Either credential
   can unlock all three workspaces. Losing both means losing the data.
-- Add projects under each workspace. Personal starts with an editable `josh-os` project and repo alias. Use full Git remotes
+- Add projects under each workspace. Personal starts with an editable `kaizen-public` project and repo alias. Use full Git remotes
   to distinguish organizations. Repository mappings are for organization and local
   search. They grant no access to a repository or service.
 - Save items at workspace level or choose a project and optionally an environment.
@@ -145,7 +148,7 @@ switcher filters a single account. Anyone with owner access can see all workspac
 
 ## License
 
-Original Josh OS code is available under [0BSD](LICENSE). You can use, modify,
+Original Kaizen code is available under [0BSD](LICENSE). You can use, modify,
 sell and redistribute it without attribution. Dependencies and bundled third-party
 assets retain their own licenses, including [Phosphor](apps/web/public/phosphor-license.txt)
 and [emoji artwork](apps/web/public/emoji-license.txt).

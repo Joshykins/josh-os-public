@@ -1,10 +1,10 @@
-import { byOrder, pileOf, type Focus, type Task } from "@josh-os/core";
+import { byOrder, pileOf, type Focus, type Task } from "@kaizen/core";
 
 /**
  * How the task screens read the task list: which tasks stand on their own,
  * which are steps inside another, and which part of the screen each one
  * belongs to. Pure: no React, no store. The rules that *change* tasks live
- * in @josh-os/core, shared with the AI tools.
+ * in @kaizen/core, shared with the AI tools.
  */
 
 export interface TaskIndex {

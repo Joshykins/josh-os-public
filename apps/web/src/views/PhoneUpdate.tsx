@@ -32,13 +32,13 @@ export function PhoneUpdate() {
           <a className="btn btn-primary btn-wide" href={`/api/phone/update/${state.sha256}.apk`} download>
             Download signed APK
           </a>
-          <p className="hero-sub">Reopen Josh OS after updating. You can turn off Chrome’s install access and opt in to future updates inside Josh OS.</p>
+          <p className="hero-sub">Reopen Kaizen after updating. You can turn off Chrome’s install access and opt in to future updates inside Kaizen.</p>
           <details className="mt-4 text-sm"><summary className="cursor-pointer">Build {state.code} · SHA-256</summary>
             <code style={{ overflowWrap: "anywhere" }}>{state.sha256}</code>
           </details>
         </> : <>
           <p role="status">{state === "loading" ? "Checking for updates…" :
-            state === "empty" ? "No update has been published yet." : "Couldn’t reach Josh OS."}</p>
+            state === "empty" ? "No update has been published yet." : "Couldn’t reach Kaizen."}</p>
           {state !== "loading" && <button className="btn" onClick={() => retry(attempt + 1)}>Check again</button>}
         </>}
       </section>

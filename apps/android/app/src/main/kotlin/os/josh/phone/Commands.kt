@@ -70,7 +70,7 @@ class Commands(private val parts: Parts) {
     }
 
     private fun alert(command: JSONObject): Outcome =
-        if (Alerts.show(parts.app, command)) done else failed("Notifications are switched off for josh-os on the phone.")
+        if (Alerts.show(parts.app, command)) done else failed("Notifications are switched off for Kaizen on the phone.")
 
     /** Types the approved words into the notification's own reply box and presses send. */
     private fun reply(key: String?, words: String?): Outcome {

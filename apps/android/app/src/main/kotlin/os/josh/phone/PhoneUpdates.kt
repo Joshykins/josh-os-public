@@ -51,9 +51,9 @@ class PhoneUpdates(private val parts: Parts) {
         prefs.edit().putBoolean("asked", true).apply()
         val enabled = automatic()
         AlertDialog.Builder(activity)
-            .setTitle("Josh OS updates · ${BuildConfig.VERSION_NAME}")
-            .setMessage(if (enabled) "Automatic updates are on. Josh OS checks for newer signed versions over Wi-Fi or mobile data when connected. Android may ask you to confirm."
-                else "Automatically update Josh OS over Wi-Fi or mobile data? Only newer versions signed with this app’s key are accepted. Choose Allow from this source for Josh OS in Android settings. Long-press the app icon → App updates to change this later.")
+            .setTitle("Kaizen updates · ${BuildConfig.VERSION_NAME}")
+            .setMessage(if (enabled) "Automatic updates are on. Kaizen checks for newer signed versions over Wi-Fi or mobile data when connected. Android may ask you to confirm."
+                else "Automatically update Kaizen over Wi-Fi or mobile data? Only newer versions signed with this app’s key are accepted. Choose Allow from this source for Kaizen in Android settings. Long-press the app icon → App updates to change this later.")
             .setPositiveButton(if (enabled) "Check again" else "Enable updates") { _, _ ->
                 retryDownloadAt = 0L
                 prefs.edit().putBoolean("optedIn", true).remove("attempted").apply()
@@ -211,7 +211,7 @@ class InstallResult : BroadcastReceiver() {
         manager.createNotificationChannel(NotificationChannel("updates", "App updates", NotificationManager.IMPORTANCE_LOW))
         manager.notify(42, Notification.Builder(context, "updates")
             .setSmallIcon(R.drawable.ic_alert)
-            .setContentTitle(if (confirm != null) "Confirm Josh OS update" else "Josh OS couldn’t update")
+            .setContentTitle(if (confirm != null) "Confirm Kaizen update" else "Kaizen couldn’t update")
             .setContentText(if (confirm != null) "Tap to review in Android." else "Tap to review update settings.")
             .setContentIntent(tap).setAutoCancel(true).build())
     }

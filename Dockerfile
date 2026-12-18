@@ -1,4 +1,4 @@
-# josh-os: one container holding the server and the built web app.
+# Kaizen: one container holding the server and the built web app.
 # Build context is the repo root.
 FROM golang:1.27.5-bookworm AS messages
 RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*

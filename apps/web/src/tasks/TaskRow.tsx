@@ -3,7 +3,7 @@
 // the tasks screen both use this row, so a task looks and behaves the same
 // wherever it shows.
 import { memo, useEffect, useMemo, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
-import type { Focus, Task } from "@josh-os/core";
+import type { Focus, Task } from "@kaizen/core";
 import { notePath, showToast } from "../notes/actions";
 import { useCollection, useStore } from "../sync/react";
 import { reward, type Reward } from "../ui/feedback";

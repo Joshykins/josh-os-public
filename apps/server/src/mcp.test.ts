@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { ServerMessage } from "@josh-os/core";
+import type { ServerMessage } from "@kaizen/core";
 import type { LibraryView } from "./library";
 import { SECRET, startTestApp, type TestApp } from "./testing";
 

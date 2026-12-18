@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import type { TextThread } from "@josh-os/core";
+import type { TextThread } from "@kaizen/core";
 import { SearchIcon, ChevronIcon } from "../ui/icons";
 import { matching, numberKey, recipients, type AddressBook } from "./contacts";
 import { looksLikeNumber, tidyNumber } from "./model";
@@ -45,8 +45,8 @@ export function RecipientPicker({ threads, book, children, threadPath }: { child
   const number = (looksLikeNumber(typed) || (/^\([0-9]/.test(typed.trim()) && looksLikeNumber(typed.trim().slice(1)))) ? exact?.number ?? tidyNumber(typed) : null;
   const target = visible[index]?.number ?? number ?? (searching && matches.length === 1 ? matches[0]?.number : null);
   const status = book === undefined ? "Loading contacts…" : book === null ? "Contacts unavailable. Check your connection."
-    : !book.synced ? "Waiting for contact sync. Open the updated Josh OS app on your phone."
-    : !book.allowed ? "Allow Contacts in Android settings for Josh OS to sync names and numbers." : null;
+    : !book.synced ? "Waiting for contact sync. Open the updated Kaizen app on your phone."
+    : !book.allowed ? "Allow Contacts in Android settings for Kaizen to sync names and numbers." : null;
 
   return (
     <>

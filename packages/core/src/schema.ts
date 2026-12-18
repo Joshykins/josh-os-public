@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The things josh-os stores. Each one is its own document, saved and synced
+ * The things Kaizen stores. Each one is its own document, saved and synced
  * on its own, so changing one never moves the rest.
  *
  * Every field except `id` (and the creation stamps) has a default, so a

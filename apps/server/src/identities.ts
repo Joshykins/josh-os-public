@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
-import { newId, type Origin } from "@josh-os/core";
+import { newId, type Origin } from "@kaizen/core";
 import { same } from "./auth";
 
 /**

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "josh-os-android"
+rootProject.name = "kaizen-android"
 include(":app")

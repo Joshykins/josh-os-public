@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
-import { InboxSchema } from "@josh-os/core";
+import { InboxSchema } from "@kaizen/core";
 import { Texts } from "./Texts";
 
 const set = vi.hoisted(() => vi.fn());

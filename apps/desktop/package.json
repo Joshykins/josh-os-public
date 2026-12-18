@@ -1,8 +1,8 @@
 {
-  "name": "josh-os-desktop",
-  "productName": "josh-os",
-  "version": "1.0.1",
-  "description": "josh-os on the desktop",
+  "name": "kaizen-desktop",
+  "productName": "Kaizen",
+  "version": "1.1.0",
+  "description": "Kaizen on the desktop",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -17,7 +17,7 @@
   "build": {
     "icon": "build/icon.png",
     "appId": "os.josh.desktop",
-    "productName": "josh-os",
+    "productName": "Kaizen",
     "files": [
       "main.js",
       "offline.html",
@@ -57,11 +57,11 @@
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "josh-os",
-      "artifactName": "josh-os-setup-${version}.${ext}"
+      "shortcutName": "Kaizen",
+      "artifactName": "Kaizen-setup-${version}.${ext}"
     },
     "dmg": {
-      "artifactName": "josh-os-${version}-${arch}.${ext}"
+      "artifactName": "Kaizen-${version}-${arch}.${ext}"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { quotedReaction, textThreads, type Inbox, type TextThread, type ThreadMessage } from "@josh-os/core";
+import { quotedReaction, textThreads, type Inbox, type TextThread, type ThreadMessage } from "@kaizen/core";
 import { numberKey, type Contact } from "./contacts";
 
 export const MESSAGES = "com.google.android.apps.messaging";

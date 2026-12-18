@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The test build sits beside the real one, so it says which it is. -->
-    <string name="app_name">Josh OS (test)</string>
+    <string name="app_name">Kaizen (test)</string>
 </resources>

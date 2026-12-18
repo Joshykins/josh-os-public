@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import type { Inbox } from "@josh-os/core";
+import type { Inbox } from "@kaizen/core";
 import { showToast } from "../../notes/actions";
 import { PlusIcon, SearchIcon } from "../../ui/icons";
 import { chatPath, pixelPath } from "../actions";
@@ -77,7 +77,7 @@ export function LinkedTexts({ status, chatId, now, items }: Props) {
   async function change(next: "pair" | "disconnect") {
     if (action) return;
     if (next === "disconnect" && !window.confirm(
-      "Disable hosted Google Messages in Josh OS on all devices? This won’t disconnect your Pixel or sign out of your private bridge."
+      "Disable hosted Google Messages in Kaizen on all devices? This won’t disconnect your Pixel or sign out of your private bridge."
     )) return;
     setAction(next);
     setFailure("");
@@ -86,7 +86,7 @@ export function LinkedTexts({ status, chatId, now, items }: Props) {
       if (next === "disconnect") {
         // Clear all cached chats immediately, even when the bridge is offline.
         status.setData(undefined);
-        showToast("Hosted Google Messages disabled on all Josh OS devices.");
+        showToast("Hosted Google Messages disabled on all Kaizen devices.");
       }
     } catch (e) {
       setFailure(problem(e));
@@ -127,11 +127,11 @@ export function LinkedTexts({ status, chatId, now, items }: Props) {
         <div className="gm-pair">
           {state === "unpaired" ? (
             <>
-              <p>This uses your private bridge’s existing Google Messages login. Anyone with access to your Josh OS
+              <p>This uses your private bridge’s existing Google Messages login. Anyone with access to your Kaizen
                 account on any device will be able to read and send messages in all your chats, including private
                 conversations and attachments.</p>
               <button className="btn btn-primary" disabled={!!action} onClick={() => change("pair")}>
-                {action === "pair" ? "Enabling…" : "Enable all chats in Josh OS"}
+                {action === "pair" ? "Enabling…" : "Enable all chats in Kaizen"}
               </button>
             </>
           ) : (

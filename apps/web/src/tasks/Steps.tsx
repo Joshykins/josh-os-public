@@ -2,7 +2,7 @@
 // add, reorder, delete. Steps inside steps show indented. The same list
 // serves a task's detail and a recipe card in a note.
 import { useState, type FormEvent } from "react";
-import type { Task } from "@josh-os/core";
+import type { Task } from "@kaizen/core";
 import { useStore } from "../sync/react";
 import { CheckIcon, PlusIcon } from "../ui/icons";
 import { addStep, liftStep, moveStep, nestStep, removeTask, renameTask, setDone } from "./actions";
